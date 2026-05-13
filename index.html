@@ -3,2649 +3,2825 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SEONGON - Digital Ads Agency Đa Kênh | Google Ads, Facebook Ads, TikTok Ads</title>
-<meta name="description" content="SEONGON - Google Marketing Agency hàng đầu Việt Nam. Hệ giải pháp Digital Ads đa kênh: Google, Facebook, TikTok, Zalo. Performance Ads & Branding Ads cùng Supporting Layer toàn diện.">
-<link rel="icon" href="logo-seongon.png">
+<title>SEONGON – Hệ giải pháp Digital Ads toàn diện</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* ===== Reset & Base ===== */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --primary: #F26522;
-  --primary-dark: #D9501A;
-  --primary-light: #FFF4ED;
-  --dark: #0F1419;
-  --gray-900: #1F2937;
-  --gray-700: #374151;
-  --gray-500: #6B7280;
-  --gray-300: #D1D5DB;
-  --gray-100: #F3F4F6;
-  --gray-50: #F9FAFB;
-  --white: #FFFFFF;
-  --google: #4285F4;
-  --google-dark: #1A73E8;
-  --facebook: #1877F2;
-  --facebook-dark: #0C5BCC;
-  --tiktok: #FE2C55;
-  --tiktok-cyan: #25F4EE;
-  --danger: #DC2626;
-  --danger-light: #FEE2E2;
-  --success: #16A34A;
-  --success-light: #DCFCE7;
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
-  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
-  --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
-  --radius: 12px;
-  --radius-lg: 20px;
-}
-html { scroll-behavior: smooth; }
-body {
-  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-  color: var(--gray-900);
-  line-height: 1.6;
-  background: var(--white);
-  overflow-x: hidden;
-}
-img { max-width: 100%; display: block; }
-a { color: inherit; text-decoration: none; }
-button { font-family: inherit; cursor: pointer; border: none; background: none; }
-.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* ===== Buttons ===== */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 28px;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 15px;
-  transition: all 0.3s ease;
-  white-space: nowrap;
-}
-.btn-primary {
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: white;
-  box-shadow: 0 4px 14px rgba(242, 101, 34, 0.4);
-}
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(242, 101, 34, 0.5); }
-.btn-outline {
-  border: 2px solid var(--primary);
-  color: var(--primary);
-}
-.btn-outline:hover { background: var(--primary); color: white; }
-.btn-white { background: white; color: var(--primary); }
-.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
-
-/* ===== Header ===== */
-header {
-  position: fixed; top: 0; left: 0; right: 0;
-  background: rgba(255,255,255,0.95);
-  backdrop-filter: blur(12px);
-  z-index: 1000;
-  border-bottom: 1px solid var(--gray-100);
-  transition: all 0.3s;
-}
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 0;
-}
-.logo img { height: 36px; width: auto; }
-.nav-menu {
-  display: flex;
-  gap: 28px;
-  list-style: none;
-}
-.nav-menu a {
-  font-weight: 500;
-  font-size: 14px;
-  color: var(--gray-700);
-  transition: color 0.2s;
-}
-.nav-menu a:hover { color: var(--primary); }
-.nav-cta { display: flex; gap: 12px; align-items: center; }
-.nav-cta .btn { padding: 10px 20px; font-size: 14px; }
-
-/* ===== Hero ===== */
-.hero {
-  padding: 130px 0 80px;
-  background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 40%, #EFF6FF 100%);
-  position: relative;
-  overflow: hidden;
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -100px; right: -100px;
-  width: 500px; height: 500px;
-  background: radial-gradient(circle, rgba(59,130,246,0.25), transparent);
-  border-radius: 50%;
-}
-.hero::after {
-  content: '';
-  position: absolute;
-  bottom: -150px; left: -100px;
-  width: 400px; height: 400px;
-  background: radial-gradient(circle, rgba(242,101,34,0.12), transparent);
-  border-radius: 50%;
-}
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 60px;
-  align-items: center;
-  position: relative;
-  z-index: 1;
-}
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  background: white;
-  border-radius: 50px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--google-dark);
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 20px;
-}
-.hero-badge::before {
-  content: ''; width: 8px; height: 8px;
-  background: var(--google); border-radius: 50%;
-  animation: pulse 2s infinite;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.3); }
-}
-.hero h1 {
-  font-size: clamp(32px, 5vw, 54px);
-  font-weight: 900;
-  line-height: 1.15;
-  color: var(--dark);
-  margin-bottom: 20px;
-  letter-spacing: -0.02em;
-}
-.hero h1 .highlight {
-  background: linear-gradient(135deg, var(--primary), #FF8C42);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.hero p {
-  font-size: 18px;
-  color: var(--gray-700);
-  margin-bottom: 32px;
-  max-width: 540px;
-}
-.hero-cta {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 40px;
-}
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  padding-top: 32px;
-  border-top: 1px solid rgba(0,0,0,0.08);
-}
-.stat-num {
-  font-size: 26px;
-  font-weight: 900;
-  color: var(--primary);
-  line-height: 1;
-}
-.stat-label {
-  font-size: 12px;
-  color: var(--gray-500);
-  margin-top: 4px;
-}
-.hero-visual {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  align-items: center;
-}
-.platform-cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  width: 100%;
-}
-.platform-card {
-  background: white;
-  padding: 20px;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-md);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  text-align: center;
-  transition: transform 0.3s;
-}
-.platform-card:hover { transform: translateY(-4px); }
-.platform-card.featured {
-  grid-column: span 2;
-  background: linear-gradient(135deg, var(--google), var(--google-dark));
-  color: white;
-}
-.platform-card .platform-icon {
-  width: 48px; height: 48px;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 12px;
-  background: var(--gray-100);
-}
-.platform-card.featured .platform-icon { background: rgba(255,255,255,0.2); }
-.platform-card h3 { font-size: 16px; font-weight: 700; }
-.platform-card p { font-size: 12px; color: var(--gray-500); }
-.platform-card.featured p { color: rgba(255,255,255,0.9); }
-
-/* ===== Section ===== */
-section { padding: 80px 0; }
-.section-header { text-align: center; max-width: 760px; margin: 0 auto 56px; }
-.section-tag {
-  display: inline-block;
-  padding: 6px 14px;
-  background: var(--primary-light);
-  color: var(--primary);
-  border-radius: 50px;
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-.section-title {
-  font-size: clamp(28px, 4vw, 42px);
-  font-weight: 900;
-  color: var(--dark);
-  line-height: 1.2;
-  margin-bottom: 16px;
-  letter-spacing: -0.02em;
-}
-.section-subtitle {
-  font-size: 17px;
-  color: var(--gray-500);
-}
-
-/* ===== Trends section ===== */
-.trends { background: var(--gray-50); }
-.trends-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 20px;
-  position: relative;
-}
-.trend-card {
-  background: white;
-  padding: 28px 20px;
-  border-radius: var(--radius);
-  text-align: center;
-  border: 1px solid var(--gray-100);
-  transition: all 0.3s;
-  position: relative;
-}
-.trend-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--primary); }
-.trend-num {
-  width: 40px; height: 40px;
-  margin: 0 auto 16px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: white;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 900;
-  font-size: 16px;
-}
-.trend-card h4 {
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--dark);
-  margin-bottom: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  line-height: 1.3;
-  min-height: 54px;
-}
-.trend-card p { font-size: 13px; color: var(--gray-500); line-height: 1.6; }
-
-/* ===== Pain Points (4 nhóm) ===== */
-.pains { background: white; }
-.pains .section-tag { background: var(--danger-light); color: var(--danger); }
-.pains-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-.pain-group {
-  padding: 28px;
-  border-radius: var(--radius);
-  background: var(--gray-50);
-  border-top: 4px solid var(--danger);
-  transition: all 0.3s;
-}
-.pain-group:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); background: white; }
-.pain-group .num {
-  display: inline-block;
-  font-size: 32px;
-  font-weight: 900;
-  color: var(--danger);
-  line-height: 1;
-  margin-bottom: 8px;
-}
-.pain-group h4 {
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--dark);
-  margin-bottom: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  line-height: 1.3;
-  min-height: 50px;
-}
-.pain-list { list-style: none; }
-.pain-list li {
-  font-size: 14px;
-  color: var(--gray-700);
-  padding: 6px 0 6px 20px;
-  position: relative;
-  line-height: 1.5;
-}
-.pain-list li::before {
-  content: '✕';
-  position: absolute;
-  left: 0; top: 6px;
-  color: var(--danger);
-  font-weight: 900;
-  font-size: 12px;
-}
-
-/* ===== Need Partner ===== */
-.partner { background: var(--gray-50); }
-.partner-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  max-width: 980px;
-  margin: 0 auto;
-}
-.partner-col {
-  padding: 32px;
-  border-radius: var(--radius-lg);
-  background: white;
-}
-.partner-col.no { border: 2px solid var(--danger-light); }
-.partner-col.yes {
-  background: linear-gradient(135deg, var(--dark), #1F2937);
-  color: white;
-  position: relative;
-  overflow: hidden;
-}
-.partner-col.yes::before {
-  content: '';
-  position: absolute;
-  top: -50px; right: -50px;
-  width: 200px; height: 200px;
-  background: radial-gradient(circle, rgba(242,101,34,0.3), transparent);
-  border-radius: 50%;
-}
-.partner-label {
-  display: inline-block;
-  padding: 6px 14px;
-  border-radius: 50px;
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 16px;
-}
-.partner-col.no .partner-label { background: var(--danger-light); color: var(--danger); }
-.partner-col.yes .partner-label { background: rgba(242,101,34,0.2); color: var(--primary); }
-.partner-col h3 {
-  font-size: 22px;
-  font-weight: 800;
-  margin-bottom: 20px;
-  position: relative;
-  z-index: 1;
-}
-.partner-list { list-style: none; position: relative; z-index: 1; }
-.partner-list li {
-  padding: 10px 0 10px 28px;
-  font-size: 14px;
-  position: relative;
-  line-height: 1.6;
-}
-.partner-col.no .partner-list li::before {
-  content: '✕';
-  position: absolute; left: 0; top: 10px;
-  color: var(--danger);
-  font-weight: 900;
-}
-.partner-col.yes .partner-list li::before {
-  content: '✓';
-  position: absolute; left: 0; top: 10px;
-  color: var(--primary);
-  font-weight: 900;
-}
-
-/* ===== Solutions Tabs (Google/Facebook/TikTok) ===== */
-.services { background: white; }
-.service-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 48px;
-  flex-wrap: wrap;
-}
-.tab-btn {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 28px;
-  border-radius: 50px;
-  background: var(--gray-100);
-  color: var(--gray-700);
-  font-weight: 700;
-  font-size: 15px;
-  transition: all 0.3s;
-  border: 2px solid transparent;
-}
-.tab-btn:hover { background: var(--gray-300); }
-.tab-btn.active { background: var(--dark); color: white; }
-.tab-btn[data-tab="google"].active { background: var(--google); }
-.tab-btn[data-tab="facebook"].active { background: var(--facebook); }
-.tab-btn[data-tab="tiktok"].active { background: var(--dark); }
-.tab-btn .tab-icon { width: 24px; height: 24px; }
-
-.tab-content { display: none; animation: fadeIn 0.5s; }
-.tab-content.active { display: block; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
-.service-hero {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: center;
-  padding: 48px;
-  border-radius: var(--radius-lg);
-  margin-bottom: 48px;
-  position: relative;
-  overflow: hidden;
-  color: white;
-}
-.service-hero.google {
-  background:
-    radial-gradient(circle at 90% 10%, rgba(234,67,53,0.35), transparent 40%),
-    radial-gradient(circle at 10% 90%, rgba(52,168,83,0.3), transparent 40%),
-    radial-gradient(circle at 80% 80%, rgba(251,188,5,0.25), transparent 40%),
-    linear-gradient(135deg, #4285F4 0%, #1A73E8 60%, #0D47A1 100%);
-}
-.service-hero.facebook {
-  background:
-    radial-gradient(circle at 85% 15%, rgba(255,255,255,0.15), transparent 50%),
-    linear-gradient(135deg, #1877F2 0%, #0C5BCC 60%, #064CA8 100%);
-}
-.service-hero.tiktok {
-  background:
-    radial-gradient(circle at 90% 10%, rgba(254,44,85,0.5), transparent 45%),
-    radial-gradient(circle at 10% 90%, rgba(37,244,238,0.4), transparent 45%),
-    linear-gradient(135deg, #000 0%, #0A0A0A 50%, #1a1a1a 100%);
-}
-.service-hero h3 {
-  font-size: clamp(24px, 3vw, 34px);
-  font-weight: 900;
-  line-height: 1.2;
-  margin-bottom: 16px;
-  color: white;
-}
-.service-hero .lead { font-size: 16px; color: rgba(255,255,255,0.9); margin-bottom: 24px; }
-.service-tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-.service-tag {
-  padding: 6px 12px;
-  background: rgba(255,255,255,0.95);
-  border-radius: 50px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--gray-700);
-  border: 1px solid transparent;
-}
-.service-tag.google { color: var(--google-dark); }
-.service-tag.facebook { color: var(--facebook-dark); }
-.service-tag.tiktok { color: #000; }
-.service-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 24px;
-}
-.service-stats .stat {
-  background: rgba(255,255,255,0.95);
-  padding: 14px;
-  border-radius: var(--radius);
-  text-align: center;
-  backdrop-filter: blur(8px);
-}
-.service-stats .stat-num { font-size: 22px; }
-.service-stats .stat-label { color: var(--gray-700); font-weight: 500; }
-.service-hero .visual {
-  background: rgba(255,255,255,0.97);
-  border-radius: var(--radius);
-  padding: 28px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
-  position: relative;
-  backdrop-filter: blur(10px);
-}
-.visual h4 { font-size: 13px; color: var(--gray-500); margin-bottom: 16px; letter-spacing: 0.05em; font-weight: 700; }
-
-/* Service Type Pills (Performance vs Branding) */
-.service-types {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 32px;
-}
-.service-type {
-  padding: 24px;
-  border-radius: var(--radius);
-  background: var(--gray-50);
-  border: 1px solid var(--gray-100);
-}
-.service-type-label {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 50px;
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-  letter-spacing: 0.05em;
-}
-.service-type.perf .service-type-label { background: var(--success-light); color: var(--success); }
-.service-type.brand .service-type-label { background: #DBEAFE; color: var(--google-dark); }
-.service-type h5 { font-size: 16px; font-weight: 800; margin-bottom: 8px; color: var(--dark); }
-.service-type p { font-size: 13px; color: var(--gray-500); margin-bottom: 12px; }
-.service-type ul { list-style: none; }
-.service-type ul li {
-  font-size: 13px;
-  padding: 4px 0 4px 18px;
-  position: relative;
-  color: var(--gray-700);
-}
-.service-type ul li::before {
-  content: '•';
-  position: absolute; left: 4px;
-  color: var(--primary);
-  font-weight: 900;
-}
-
-/* Features grid */
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
-.feature-card {
-  padding: 24px;
-  border-radius: var(--radius);
-  background: var(--gray-50);
-  border: 1px solid transparent;
-  transition: all 0.3s;
-}
-.feature-card:hover { background: white; border-color: var(--primary); box-shadow: var(--shadow-md); transform: translateY(-4px); }
-.feature-card .feat-icon {
-  width: 44px; height: 44px;
-  border-radius: 10px;
-  background: var(--primary-light);
-  color: var(--primary);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 22px;
-  margin-bottom: 14px;
-}
-.tab-content[data-content="google"] .feat-icon { background: #E8F0FE; color: var(--google); }
-.tab-content[data-content="facebook"] .feat-icon { background: #E7F0FE; color: var(--facebook); }
-.tab-content[data-content="tiktok"] .feat-icon { background: #FFE0E7; color: var(--tiktok); }
-.feature-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: var(--dark); }
-.feature-card p { font-size: 13px; color: var(--gray-500); }
-
-/* Channel grid (hệ sinh thái) */
-.channel-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-.channel-grid .ch {
-  padding: 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-}
-.tab-content[data-content="google"] .ch { background: #E8F0FE; color: var(--google-dark); }
-.tab-content[data-content="facebook"] .ch { background: #E7F0FE; color: var(--facebook-dark); }
-.tab-content[data-content="tiktok"] .ch { background: #FFE0E7; color: var(--tiktok); }
-.channel-grid .ch.featured {
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: white;
-}
-
-/* ===== Method (4 trụ cột chuẩn chuyên gia) ===== */
-.method { background: var(--dark); color: white; padding: 100px 0; }
-.method .section-title { color: white; }
-.method .section-subtitle { color: rgba(255,255,255,0.7); }
-.method .section-tag { background: rgba(242,101,34,0.2); color: var(--primary); }
-.method-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  margin-bottom: 56px;
-}
-.method-card {
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
-  padding: 28px 24px;
-  border-radius: var(--radius);
-  transition: all 0.3s;
-  text-align: center;
-}
-.method-card:hover {
-  background: rgba(242,101,34,0.1);
-  border-color: var(--primary);
-  transform: translateY(-4px);
-}
-.method-card .icon {
-  width: 64px; height: 64px;
-  margin: 0 auto 16px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 28px;
-}
-.method-card h4 {
-  font-size: 16px;
-  font-weight: 800;
-  margin-bottom: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  line-height: 1.3;
-  min-height: 42px;
-}
-.method-card p { font-size: 14px; color: rgba(255,255,255,0.75); }
-
-/* Impact levels (CPC → ROAS → Lợi nhuận) */
-.impact-strip {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: var(--radius-lg);
-  padding: 32px;
-  margin-top: 24px;
-}
-.impact-title {
-  text-align: center;
-  font-size: 14px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: rgba(255,255,255,0.6);
-  margin-bottom: 24px;
-}
-.impact-bar {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-  align-items: stretch;
-}
-.impact-step {
-  background: rgba(255,255,255,0.05);
-  padding: 16px 12px;
-  border-radius: var(--radius);
-  text-align: center;
-  position: relative;
-  border: 1px solid rgba(255,255,255,0.08);
-  transition: all 0.3s;
-}
-.impact-step:hover { background: rgba(242,101,34,0.15); border-color: var(--primary); }
-.impact-step .key {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--primary);
-  margin-bottom: 6px;
-  letter-spacing: 0.05em;
-}
-.impact-step .desc { font-size: 12px; color: rgba(255,255,255,0.7); line-height: 1.4; }
-
-/* ===== Team capability ===== */
-.team { background: var(--gray-50); }
-.team-quote {
-  text-align: center;
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--dark);
-  font-style: italic;
-  margin-bottom: 40px;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
-}
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  margin-bottom: 24px;
-}
-.team-stat {
-  background: white;
-  padding: 28px 20px;
-  border-radius: var(--radius);
-  text-align: center;
-  border: 1px solid var(--gray-100);
-  transition: all 0.3s;
-}
-.team-stat:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--primary); }
-.team-stat .num {
-  font-size: 38px;
-  font-weight: 900;
-  background: linear-gradient(135deg, var(--primary), #FF8C42);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1;
-  margin-bottom: 10px;
-}
-.team-stat .label {
-  font-size: 13px;
-  color: var(--gray-700);
-  line-height: 1.5;
-}
-
-/* ===== Credentials ===== */
-.credentials { background: white; }
-.cred-stats {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
-  margin-bottom: 56px;
-  padding: 40px;
-  background: linear-gradient(135deg, var(--dark), #1F2937);
-  border-radius: var(--radius-lg);
-  color: white;
-}
-.cred-stat { text-align: center; }
-.cred-stat .num {
-  font-size: clamp(24px, 3vw, 38px);
-  font-weight: 900;
-  background: linear-gradient(135deg, var(--primary), #FF8C42);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1;
-}
-.cred-stat .label {
-  font-size: 12px;
-  color: rgba(255,255,255,0.7);
-  margin-top: 8px;
-  line-height: 1.4;
-}
-.cred-row-title {
-  font-size: 14px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--gray-500);
-  text-align: center;
-  margin-bottom: 24px;
-  margin-top: 16px;
-}
-.awards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 16px;
-  margin-bottom: 40px;
-}
-.award-card {
-  background: var(--gray-50);
-  padding: 20px;
-  border-radius: var(--radius);
-  border: 1px solid var(--gray-100);
-  text-align: center;
-  transition: all 0.3s;
-}
-.award-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--primary); background: white; }
-.award-card .icon {
-  width: 48px; height: 48px;
-  margin: 0 auto 12px;
-  background: var(--primary-light);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 22px;
-}
-.award-card h4 { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
-.award-card p { font-size: 12px; color: var(--gray-500); }
-
-/* Industries */
-.industries-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-bottom: 40px;
-}
-.industry {
-  background: var(--gray-50);
-  padding: 16px;
-  border-radius: var(--radius);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--gray-700);
-  text-align: center;
-  border: 1px solid transparent;
-  transition: all 0.3s;
-}
-.industry:hover { border-color: var(--primary); color: var(--primary); background: white; }
-
-/* Brand logos */
-.brand-logos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 16px;
-}
-.brand-logo {
-  background: var(--gray-50);
-  padding: 20px;
-  border-radius: var(--radius);
-  font-weight: 700;
-  color: var(--gray-500);
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 70px;
-  transition: all 0.3s;
-  border: 1px solid var(--gray-100);
-  text-align: center;
-}
-.brand-logo:hover { color: var(--primary); border-color: var(--primary); transform: translateY(-2px); }
-
-/* ===== Case studies ===== */
-.cases { background: var(--gray-50); }
-.case-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-.case-card {
-  background: white;
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid var(--gray-100);
-  transition: all 0.3s;
-  display: flex;
-  flex-direction: column;
-}
-.case-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-.case-banner {
-  height: 100px;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 900;
-  color: white;
-  font-size: 22px;
-  letter-spacing: 0.05em;
-  position: relative;
-  overflow: hidden;
-}
-.case-banner::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 90% 30%, rgba(255,255,255,0.2), transparent 60%);
-}
-.case-banner.google { background: linear-gradient(135deg, #4285F4, #1A73E8); }
-.case-banner.facebook { background: linear-gradient(135deg, #1877F2, #0C5BCC); }
-.case-banner.tiktok { background: linear-gradient(135deg, #000, #FE2C55); }
-.case-banner.multi { background: linear-gradient(135deg, var(--primary), #FF8C42); }
-.case-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
-.case-industry {
-  font-size: 11px;
-  color: var(--gray-500);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-.case-title {
-  font-size: 18px;
-  font-weight: 800;
-  margin-bottom: 12px;
-  color: var(--dark);
-  line-height: 1.3;
-}
-.case-context {
-  font-size: 13px;
-  color: var(--gray-700);
-  margin-bottom: 16px;
-  line-height: 1.6;
-  flex: 1;
-}
-.case-results {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  padding-top: 16px;
-  border-top: 1px solid var(--gray-100);
-}
-.case-result { padding: 10px; background: var(--gray-50); border-radius: 8px; text-align: center; }
-.case-result .num { font-size: 18px; font-weight: 900; color: var(--primary); line-height: 1; }
-.case-result .label { font-size: 11px; color: var(--gray-500); margin-top: 4px; line-height: 1.3; }
-
-/* ===== Testimonials ===== */
-.testimonials { background: white; }
-.testi-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-.testi-card {
-  background: var(--gray-50);
-  padding: 28px;
-  border-radius: var(--radius);
-  border-left: 4px solid var(--primary);
-  position: relative;
-  transition: all 0.3s;
-}
-.testi-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); background: white; }
-.testi-card::before {
-  content: '"';
-  position: absolute;
-  top: 16px; right: 24px;
-  font-size: 70px;
-  font-weight: 900;
-  color: rgba(242,101,34,0.15);
-  line-height: 1;
-  font-family: Georgia, serif;
-}
-.testi-text {
-  font-size: 15px;
-  color: var(--gray-700);
-  line-height: 1.7;
-  font-style: italic;
-  margin-bottom: 16px;
-  position: relative;
-  z-index: 1;
-}
-.testi-author {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.testi-avatar {
-  width: 44px; height: 44px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: white;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 900;
-  font-size: 16px;
-}
-.testi-name { font-size: 14px; font-weight: 700; color: var(--dark); }
-.testi-role { font-size: 12px; color: var(--gray-500); }
-
-/* ===== Process (8 bước) ===== */
-.process { background: var(--gray-50); }
-.process-flow {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-.step {
-  background: white;
-  padding: 24px;
-  border-radius: var(--radius);
-  position: relative;
-  border-top: 4px solid var(--primary);
-  transition: all 0.3s;
-}
-.step:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-.step-num {
-  width: 36px; height: 36px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: white;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 900;
-  font-size: 14px;
-  margin-bottom: 14px;
-}
-.step h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: var(--dark); }
-.step p { font-size: 13px; color: var(--gray-500); }
-
-/* ===== Inhouse banner ===== */
-.inhouse {
-  background: linear-gradient(135deg, var(--dark) 0%, #1F2937 100%);
-  color: white;
-  padding: 80px 0;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-.inhouse::before {
-  content: '';
-  position: absolute;
-  top: -100px; left: 50%;
-  transform: translateX(-50%);
-  width: 600px; height: 600px;
-  background: radial-gradient(circle, rgba(242,101,34,0.15), transparent);
-  border-radius: 50%;
-}
-.inhouse-quote {
-  font-size: clamp(28px, 4vw, 44px);
-  font-weight: 900;
-  line-height: 1.2;
-  margin-bottom: 16px;
-  position: relative;
-  z-index: 1;
-  letter-spacing: -0.02em;
-}
-.inhouse-quote .highlight {
-  background: linear-gradient(135deg, var(--primary), #FF8C42);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.inhouse-sub {
-  font-size: 17px;
-  color: rgba(255,255,255,0.7);
-  margin-bottom: 40px;
-  max-width: 640px;
-  margin-left: auto;
-  margin-right: auto;
-  position: relative; z-index: 1;
-}
-.inhouse-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  max-width: 980px;
-  margin: 0 auto;
-  position: relative; z-index: 1;
-}
-.inhouse-item {
-  padding: 24px 20px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: var(--radius);
-}
-.inhouse-item .icon { font-size: 32px; margin-bottom: 12px; }
-.inhouse-item h5 { font-size: 16px; font-weight: 700; line-height: 1.4; }
-
-/* ===== Pricing ===== */
-.pricing { background: white; }
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
-}
-.price-card {
-  background: white;
-  border: 2px solid var(--gray-100);
-  border-radius: var(--radius-lg);
-  padding: 32px 24px;
-  transition: all 0.3s;
-  display: flex;
-  flex-direction: column;
-}
-.price-card:hover { border-color: var(--primary); transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-.price-card.featured {
-  background: linear-gradient(135deg, var(--dark), #1F2937);
-  color: white;
-  border-color: var(--dark);
-  position: relative;
-}
-.price-card.featured::before {
-  content: 'Phổ biến nhất';
-  position: absolute;
-  top: -12px; right: 20px;
-  background: var(--primary);
-  color: white;
-  padding: 4px 14px;
-  border-radius: 50px;
-  font-size: 12px;
-  font-weight: 700;
-}
-.price-card h4 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
-.price-card .price-desc { font-size: 13px; color: var(--gray-500); margin-bottom: 20px; min-height: 40px; }
-.price-card.featured .price-desc { color: rgba(255,255,255,0.7); }
-.price-amount {
-  font-size: 28px;
-  font-weight: 900;
-  color: var(--primary);
-  margin-bottom: 4px;
-}
-.price-card.featured .price-amount { color: white; }
-.price-unit { font-size: 13px; color: var(--gray-500); margin-bottom: 24px; }
-.price-card.featured .price-unit { color: rgba(255,255,255,0.6); }
-.price-features { list-style: none; flex: 1; margin-bottom: 24px; }
-.price-features li {
-  font-size: 14px;
-  padding: 8px 0;
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-}
-.price-features li::before {
-  content: '✓';
-  color: var(--primary);
-  font-weight: 900;
-  flex-shrink: 0;
-}
-
-/* ===== CTA Form ===== */
-.cta-section {
-  background: linear-gradient(135deg, var(--dark) 0%, #1F2937 100%);
-  color: white;
-  padding: 100px 0;
-  position: relative;
-  overflow: hidden;
-}
-.cta-section::before {
-  content: '';
-  position: absolute;
-  top: -200px; right: -200px;
-  width: 600px; height: 600px;
-  background: radial-gradient(circle, rgba(242,101,34,0.2), transparent);
-  border-radius: 50%;
-}
-.cta-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: center;
-  position: relative;
-  z-index: 1;
-}
-.cta-section h2 {
-  font-size: clamp(28px, 4vw, 42px);
-  font-weight: 900;
-  line-height: 1.2;
-  margin-bottom: 20px;
-}
-.cta-section .lead { font-size: 17px; color: rgba(255,255,255,0.8); margin-bottom: 32px; }
-.cta-features { list-style: none; margin-bottom: 32px; }
-.cta-features li { padding: 8px 0; display: flex; gap: 12px; align-items: center; font-size: 15px; }
-.cta-features li::before {
-  content: '✓';
-  width: 24px; height: 24px;
-  background: var(--primary);
-  color: white;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 12px; font-weight: 900;
-  flex-shrink: 0;
-}
-
-.contact-form {
-  background: white;
-  padding: 40px;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  color: var(--dark);
-}
-.contact-form h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
-.contact-form p { font-size: 14px; color: var(--gray-500); margin-bottom: 24px; }
-.form-group { margin-bottom: 16px; }
-.form-group label {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--gray-700);
-  margin-bottom: 6px;
-}
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  padding: 12px 16px;
-  border: 1.5px solid var(--gray-300);
-  border-radius: var(--radius);
-  font-family: inherit;
-  font-size: 14px;
-  transition: border-color 0.2s;
-}
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  outline: none;
-  border-color: var(--primary);
-}
-.form-group textarea { resize: vertical; min-height: 80px; }
-.contact-form .btn-primary { width: 100%; justify-content: center; padding: 16px; }
-.form-note { font-size: 12px; color: var(--gray-500); text-align: center; margin-top: 12px; }
-
-/* ===== Footer ===== */
-footer {
-  background: var(--dark);
-  color: rgba(255,255,255,0.7);
-  padding: 60px 0 24px;
-  border-top: 1px solid rgba(255,255,255,0.1);
-}
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-  gap: 40px;
-  margin-bottom: 40px;
-}
-.footer-col h5 { color: white; font-size: 15px; font-weight: 700; margin-bottom: 16px; }
-.footer-col ul { list-style: none; }
-.footer-col ul li { margin-bottom: 8px; font-size: 14px; line-height: 1.6; }
-.footer-col ul li a:hover { color: var(--primary); }
-.footer-about img { height: 36px; margin-bottom: 16px; filter: brightness(0) invert(1); }
-.footer-about p { font-size: 14px; line-height: 1.7; margin-bottom: 16px; }
-.social-links { display: flex; gap: 12px; }
-.social-links a {
-  width: 36px; height: 36px;
-  background: rgba(255,255,255,0.1);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  transition: all 0.3s;
-}
-.social-links a:hover { background: var(--primary); transform: translateY(-2px); }
-.footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.1);
-  padding-top: 24px;
-  text-align: center;
-  font-size: 13px;
-}
-
-/* ===== Floating Buttons ===== */
-.floating-cta {
-  position: fixed;
-  bottom: 24px; right: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  z-index: 999;
-}
-.float-btn {
-  width: 56px; height: 56px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  color: white;
-  box-shadow: var(--shadow-lg);
-  transition: transform 0.3s;
-  position: relative;
-}
-.float-btn:hover { transform: scale(1.1); }
-.float-btn.zalo { background: #0068FF; }
-.float-btn.phone { background: #25D366; }
-.float-btn::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  border-radius: 50%;
-  border: 2px solid currentColor;
-  animation: ripple 1.5s infinite;
-  opacity: 0.6;
-}
-@keyframes ripple {
-  0% { transform: scale(1); opacity: 0.6; }
-  100% { transform: scale(1.4); opacity: 0; }
-}
-
-/* ===== Responsive ===== */
-@media (max-width: 1024px) {
-  .trends-grid { grid-template-columns: repeat(2, 1fr); }
-  .pains-grid { grid-template-columns: repeat(2, 1fr); }
-  .method-grid { grid-template-columns: repeat(2, 1fr); }
-  .team-grid { grid-template-columns: repeat(2, 1fr); }
-  .cred-stats { grid-template-columns: repeat(3, 1fr); }
-  .case-grid { grid-template-columns: repeat(2, 1fr); }
-  .process-flow { grid-template-columns: repeat(2, 1fr); }
-  .impact-bar { grid-template-columns: repeat(5, 1fr); font-size: 11px; }
-  .inhouse-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 768px) {
-  .nav-menu { display: none; }
-  .nav-cta .btn-outline { display: none; }
-  .hero { padding: 110px 0 60px; }
-  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-  .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .service-hero { grid-template-columns: 1fr; padding: 32px 24px; }
-  .service-types { grid-template-columns: 1fr; }
-  .cta-grid { grid-template-columns: 1fr; }
-  .partner-grid { grid-template-columns: 1fr; }
-  .testi-grid { grid-template-columns: 1fr; }
-  .industries-grid { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
-  section { padding: 60px 0; }
-  .impact-bar { grid-template-columns: 1fr; }
-}
-@media (max-width: 540px) {
-  .hero h1 { font-size: 32px; }
-  .hero-cta { flex-direction: column; }
-  .hero-cta .btn { width: 100%; justify-content: center; }
-  .trends-grid, .pains-grid, .method-grid, .team-grid, .case-grid, .process-flow, .industries-grid {
-    grid-template-columns: 1fr;
+  :root {
+    --blue-dark: #0A2AE0;
+    --blue-mid: #1A56FF;
+    --blue-cyan: #00C6FF;
+    --blue-light: #E6F0FF;
+    --bg-gray: #F4F6FF;
+    --white: #FFFFFF;
+    --text-dark: #0D1B4B;
+    --text-gray: #6B7280;
+    --gradient: linear-gradient(135deg, #0A2AE0, #00C6FF);
+    --gradient-dark: linear-gradient(135deg, #0A2AE0 0%, #0066CC 50%, #00C6FF 100%);
+    --shadow-sm: 0 1px 3px rgba(10,42,224,0.08);
+    --shadow-md: 0 4px 16px rgba(10,42,224,0.12);
+    --shadow-lg: 0 8px 32px rgba(10,42,224,0.16);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-lg: 20px;
   }
-  .cred-stats { grid-template-columns: repeat(2, 1fr); }
-  .service-tabs { gap: 8px; }
-  .tab-btn { padding: 10px 16px; font-size: 13px; }
-  .footer-grid { grid-template-columns: 1fr; }
-  .contact-form { padding: 24px; }
-  .floating-cta { bottom: 16px; right: 16px; }
-}
 
-/* Scroll reveal */
-.reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ─── HEADER ─── */
+  #header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(8px);
+    transition: box-shadow 0.3s;
+    border-bottom: 1px solid rgba(10,42,224,0.06);
+  }
+  #header.scrolled { box-shadow: 0 2px 20px rgba(10,42,224,0.12); }
+
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .logo {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo-seo { color: var(--blue-dark); }
+  .logo-ngon { color: var(--blue-cyan); }
+
+  nav { display: flex; gap: 4px; flex: 1; }
+  nav a {
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dark);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+  }
+  nav a:hover { color: var(--blue-dark); background: var(--blue-light); }
+
+  .btn-header {
+    background: var(--gradient);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-header:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* ─── BUTTONS ─── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 32px;
+    background: white;
+    color: var(--blue-dark);
+    border: 2px solid white;
+    border-radius: 100px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+    white-space: nowrap;
+  }
+  .btn-primary:hover { background: var(--blue-light); border-color: var(--blue-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,255,255,0.3); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 32px;
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255,255,255,0.7);
+    border-radius: 100px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+    white-space: nowrap;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.15); border-color: white; transform: translateY(-2px); }
+
+  .btn-blue {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: var(--gradient);
+    color: white;
+    border: none;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-blue:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+  .btn-outline-blue {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: transparent;
+    color: var(--blue-dark);
+    border: 2px solid var(--blue-dark);
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-outline-blue:hover { background: var(--blue-light); transform: translateY(-2px); }
+
+  .btn-small {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--blue-dark);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: gap 0.2s;
+    background: none;
+    border: none;
+    font-family: inherit;
+  }
+  .btn-small:hover { gap: 10px; }
+
+  /* ─── SECTION COMMONS ─── */
+  section { width: 100%; }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: var(--blue-light);
+    color: var(--blue-dark);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--blue-dark);
+    letter-spacing: -0.5px;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--text-gray);
+    margin-top: 12px;
+    max-width: 600px;
+  }
+
+  /* ─── SECTION 1: HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 68px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--gradient);
+  }
+  .hero-bg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.35;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(10,42,224,0.85) 0%, rgba(0,198,255,0.65) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 80px 24px 60px;
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    margin-bottom: 56px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    animation: fadeInDown 0.6s ease;
+  }
+
+  .hero-h1 {
+    font-size: clamp(30px, 3.8vw, 52px);
+    font-weight: 900;
+    color: white;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+    animation: fadeInUp 0.7s ease 0.1s both;
+  }
+  .hero-h1 .line1 { display: block; }
+  .hero-h1 .line2 {
+    display: block;
+    color: #7FDDFF;
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.82);
+    margin-bottom: 36px;
+    animation: fadeInUp 0.7s ease 0.2s both;
+    line-height: 1.75;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.7s ease 0.3s both;
+  }
+
+  /* ─── Hero right: Ecosystem visual ─── */
+  .hero-visual {
+    animation: fadeInUp 0.8s ease 0.2s both;
+    position: relative;
+  }
+
+  .eco-wrap {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 24px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .eco-wrap::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: rgba(0,198,255,0.12);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .eco-title {
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .eco-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .eco-node {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .eco-node:hover { background: rgba(255,255,255,0.22); transform: translateY(-2px); }
+  .eco-node-icon { font-size: 20px; display: block; margin-bottom: 5px; }
+  .eco-node-label { font-size: 11px; font-weight: 700; color: white; line-height: 1.3; }
+  .eco-node-sub { font-size: 10px; color: rgba(255,255,255,0.55); }
+
+  .eco-center {
+    background: rgba(255,255,255,0.95);
+    border-radius: 14px;
+    padding: 12px 8px;
+    text-align: center;
+    border: 2px solid rgba(255,255,255,0.9);
+  }
+  .eco-center-icon { font-size: 20px; display: block; margin-bottom: 4px; }
+  .eco-center-label { font-size: 11px; font-weight: 900; color: var(--blue-dark); line-height: 1.2; }
+
+  .eco-result {
+    background: linear-gradient(135deg, rgba(0,198,255,0.25), rgba(10,42,224,0.25));
+    border: 1px solid rgba(0,198,255,0.4);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+  .eco-result-text { color: white; font-size: 13px; font-weight: 700; }
+  .eco-result-arrow {
+    font-size: 28px;
+    line-height: 1;
+    animation: arrowBounce 1.5s ease-in-out infinite;
+  }
+  @keyframes arrowBounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  .eco-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 32px;
+  }
+  .eco-bar {
+    width: 8px;
+    border-radius: 3px 3px 0 0;
+    background: rgba(0,198,255,0.5);
+    animation: barGrow 2s ease-in-out infinite alternate;
+  }
+  .eco-bar:nth-child(1) { height: 40%; animation-delay: 0s; }
+  .eco-bar:nth-child(2) { height: 60%; animation-delay: 0.15s; }
+  .eco-bar:nth-child(3) { height: 75%; animation-delay: 0.3s; }
+  .eco-bar:nth-child(4) { height: 55%; animation-delay: 0.45s; }
+  .eco-bar:nth-child(5) { height: 90%; background: rgba(0,198,255,0.8); animation-delay: 0.6s; }
+  .eco-bar:nth-child(6) { height: 100%; background: #00C6FF; animation-delay: 0.75s; }
+  @keyframes barGrow {
+    from { opacity: 0.6; }
+    to { opacity: 1; transform: scaleY(1.08); transform-origin: bottom; }
+  }
+
+  /* ─── Hero stats redesign ─── */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    animation: fadeInUp 0.7s ease 0.5s both;
+  }
+
+  .hero-stat {
+    background: white;
+    border-radius: var(--radius);
+    padding: 22px 16px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(10,42,224,0.15);
+  }
+  .hero-stat::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gradient);
+  }
+  .hero-stat-num {
+    font-size: 32px;
+    font-weight: 900;
+    display: block;
+    letter-spacing: -1px;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    color: var(--text-gray);
+    margin-top: 6px;
+    display: block;
+    font-weight: 600;
+  }
+
+  /* ─── SECTION 2: PAIN POINTS ─── */
+  #pain {
+    padding: 100px 0;
+    background: white;
+  }
+
+  .pain-header { margin-bottom: 48px; }
+
+  .pain-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .pain-card {
+    padding: 36px 28px;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .pain-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(10,42,224,0.18); z-index: 1; }
+
+  .pain-card.white { background: white; }
+  .pain-card.blue { background: var(--blue-dark); }
+
+  .pain-card-emoji {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .pain-card-title {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+  .pain-card.white .pain-card-title { color: var(--blue-dark); }
+  .pain-card.blue .pain-card-title { color: white; }
+
+  .pain-card-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pain-card-list li {
+    font-size: 13px;
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .pain-card.white .pain-card-list li { color: var(--text-gray); }
+  .pain-card.blue .pain-card-list li { color: rgba(255,255,255,0.82); }
+
+  .pain-bullet {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .pain-card.white .pain-bullet { background: var(--blue-mid); }
+  .pain-card.blue .pain-bullet { background: var(--blue-cyan); }
+
+  .pain-card.blue::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 100px; height: 100px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .pain-cta {
+    margin-top: 40px;
+    text-align: center;
+    padding: 28px;
+    background: var(--bg-gray);
+    border-radius: var(--radius);
+  }
+  .pain-cta p { color: var(--text-gray); font-size: 15px; margin-bottom: 12px; }
+  .pain-cta p strong { color: var(--text-dark); }
+
+  /* ─── SECTION 3: SOLUTIONS ─── */
+  #solutions {
+    padding: 100px 0;
+    background: var(--bg-gray);
+  }
+
+  .tabs-nav {
+    display: flex;
+    gap: 4px;
+    background: white;
+    border-radius: var(--radius);
+    padding: 6px;
+    margin: 40px 0 48px;
+    box-shadow: var(--shadow-sm);
+    width: fit-content;
+  }
+
+  .tab-btn {
+    padding: 10px 24px;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-gray);
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: inherit;
+  }
+  .tab-btn.active {
+    background: var(--gradient);
+    color: white;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+  .tab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .tab-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  .tab-meta-item {
+    font-size: 14px;
+    color: var(--text-gray);
+  }
+  .tab-meta-item strong { color: var(--text-dark); }
+
+  .checklist { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--text-dark);
+  }
+  .check-icon {
+    width: 22px;
+    height: 22px;
+    background: var(--gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .timeline { display: flex; gap: 0; margin: 28px 0; }
+  .timeline-step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+  }
+  .timeline-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 16px;
+    right: -1px;
+    width: 50%;
+    height: 2px;
+    background: var(--blue-light);
+  }
+  .timeline-step:not(:first-child)::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 0;
+    width: 50%;
+    height: 2px;
+    background: var(--blue-light);
+  }
+  .timeline-dot {
+    width: 32px;
+    height: 32px;
+    background: var(--gradient);
+    border-radius: 50%;
+    margin: 0 auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+  }
+  .timeline-label { font-size: 12px; font-weight: 600; color: var(--text-dark); }
+
+  .mini-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+  .mini-card {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 16px 14px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .mini-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .mini-card .card-emoji { font-size: 24px; display: block; margin-bottom: 8px; }
+
+  .tab-img {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: var(--gradient);
+    box-shadow: var(--shadow-lg);
+  }
+  .tab-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ─── SECTION 4: WHY ─── */
+  #why {
+    padding: 100px 0;
+    background: white;
+  }
+
+  .why-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 48px 0;
+  }
+
+  .why-col {
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: all 0.6s ease;
+  }
+  .why-col.right { transform: translateX(40px); }
+  .why-col.visible { opacity: 1; transform: translateX(0); }
+
+  .why-col-no {
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+  }
+  .why-col-yes {
+    background: var(--blue-light);
+    border: 1px solid rgba(10,42,224,0.12);
+  }
+
+  .why-col-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid currentColor;
+  }
+  .why-col-no .why-col-title { color: #EF4444; border-color: #FECACA; }
+  .why-col-yes .why-col-title { color: var(--blue-dark); border-color: rgba(10,42,224,0.2); }
+
+  .why-list { display: flex; flex-direction: column; gap: 12px; }
+  .why-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .why-col-no .why-item { color: #9CA3AF; text-decoration: line-through; text-decoration-color: #EF4444; }
+  .why-col-yes .why-item { color: var(--text-dark); font-weight: 500; }
+  .why-item-icon { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
+
+  .commitments {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 48px 0;
+  }
+
+  .commitment {
+    background: var(--bg-gray);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .commitment:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+  .commitment-icon {
+    font-size: 26px;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    background: white;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .commitment-title { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+  .commitment-desc { font-size: 13px; color: var(--text-gray); line-height: 1.5; }
+
+  .quote-box {
+    background: var(--gradient);
+    border-radius: var(--radius-lg);
+    padding: 48px;
+    text-align: center;
+    margin: 48px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-box::before {
+    content: '\201C';
+    position: absolute;
+    top: -20px;
+    left: 24px;
+    font-size: 140px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.08);
+    line-height: 1;
+    font-family: Georgia, serif;
+  }
+
+  .quote-text {
+    font-size: clamp(18px, 2vw, 26px);
+    font-weight: 700;
+    color: white;
+    font-style: italic;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .quote-author { color: rgba(255,255,255,0.75); font-size: 14px; }
+
+  .why-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* ─── SECTION 5: CASE STUDIES ─── */
+  #cases {
+    padding: 100px 0;
+    background: var(--bg-gray);
+  }
+
+  .filter-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 32px 0 40px;
+  }
+
+  .filter-pill {
+    padding: 8px 18px;
+    border: 1.5px solid #E5E7EB;
+    border-radius: 100px;
+    background: white;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-gray);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .filter-pill:hover { border-color: var(--blue-mid); color: var(--blue-mid); }
+  .filter-pill.active { background: var(--gradient); color: white; border-color: transparent; }
+
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .case-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .case-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .case-card.hidden { display: none; }
+
+  .case-header {
+    background: var(--gradient);
+    padding: 20px;
+  }
+  .case-client {
+    font-size: 15px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+  }
+  .case-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  .case-body { padding: 16px; }
+  .case-context {
+    font-size: 13px;
+    color: var(--text-gray);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .case-metrics { display: flex; gap: 12px; margin-bottom: 16px; }
+  .case-metric { flex: 1; }
+  .case-metric-num {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--blue-dark);
+    display: block;
+    letter-spacing: -0.5px;
+  }
+  .case-metric-label {
+    font-size: 11px;
+    color: var(--text-gray);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .case-card-btn {
+    width: 100%;
+    padding: 10px;
+    background: var(--bg-gray);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue-dark);
+    cursor: pointer;
+    transition: background 0.2s;
+    text-align: center;
+    font-family: inherit;
+  }
+  .case-card-btn:hover { background: var(--blue-light); }
+
+  .cases-cta {
+    text-align: center;
+    margin-top: 48px;
+    padding: 36px;
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .cases-cta p { font-size: 18px; font-weight: 700; color: var(--text-dark); margin-bottom: 20px; }
+
+  /* ─── MODALS ─── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(13,27,75,0.65);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+  }
+  .modal-overlay.open { opacity: 1; visibility: visible; }
+
+  .modal-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    max-width: 540px;
+    width: 100%;
+    box-shadow: 0 24px 80px rgba(10,42,224,0.22);
+    transform: scale(0.92) translateY(20px);
+    transition: transform 0.3s;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal-overlay.open .modal-card { transform: scale(1) translateY(0); }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    background: var(--bg-gray);
+    border: none;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-gray);
+    transition: background 0.2s;
+    font-family: inherit;
+  }
+  .modal-close:hover { background: #E5E7EB; color: var(--text-dark); }
+
+  .modal-success-icon {
+    width: 72px;
+    height: 72px;
+    background: var(--gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 24px;
+  }
+
+  .modal-title { font-size: 22px; font-weight: 800; color: var(--text-dark); margin-bottom: 12px; text-align: center; }
+  .modal-sub { font-size: 15px; color: var(--text-gray); text-align: center; line-height: 1.7; margin-bottom: 28px; }
+  .modal-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .modal-case-header {
+    background: var(--gradient);
+    margin: -40px -40px 24px;
+    padding: 32px 40px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  .modal-case-client { font-size: 22px; font-weight: 900; color: white; margin-bottom: 8px; }
+  .modal-case-context { font-size: 14px; color: rgba(255,255,255,0.8); }
+
+  .modal-metrics { display: flex; gap: 16px; margin: 20px 0; }
+  .modal-metric { flex: 1; background: var(--blue-light); border-radius: var(--radius); padding: 16px; text-align: center; }
+  .modal-metric-num { font-size: 26px; font-weight: 900; color: var(--blue-dark); display: block; }
+  .modal-metric-label { font-size: 12px; color: var(--text-gray); display: block; margin-top: 4px; }
+
+  /* ─── SECTION 6: HEALTH CHECK ─── */
+  #healthcheck {
+    padding: 100px 0;
+    background: var(--gradient-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  #healthcheck::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -60px;
+    width: 360px; height: 360px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  #healthcheck::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -40px;
+    width: 240px; height: 240px;
+    background: rgba(0,198,255,0.08);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hc-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hc-header { text-align: center; margin-bottom: 24px; }
+  .hc-header .section-title { color: white !important; }
+  .hc-header .section-sub { color: rgba(255,255,255,0.75); margin: 12px auto 0; text-align: center; }
+  .hc-header .section-tag { background: rgba(255,255,255,0.15); color: white; }
+
+  .hc-benefits {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 auto 40px;
+    justify-content: center;
+  }
+
+  .hc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 100px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+  }
+
+  .hc-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 48px;
+    align-items: start;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hc-left {
+    padding-top: 8px;
+  }
+
+  .hc-promise-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 20px;
+  }
+
+  .hc-promise-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .hc-promise-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .hc-promise-check {
+    width: 26px;
+    height: 26px;
+    background: rgba(255,255,255,0.2);
+    border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #7FDDFF;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .hc-promise-text { font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.6; }
+  .hc-promise-text strong { color: white; font-weight: 700; display: block; margin-bottom: 2px; }
+
+  .hc-divider {
+    width: 40px;
+    height: 2px;
+    background: rgba(255,255,255,0.2);
+    margin: 24px 0;
+  }
+
+  .hc-note {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  .hc-form-wrap {
+    background: white;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+  }
+
+  .hc-form-header {
+    background: var(--gradient);
+    padding: 28px 32px;
+    text-align: center;
+  }
+  .hc-form-header h3 { font-size: 20px; font-weight: 800; color: white; margin-bottom: 4px; }
+  .hc-form-header p { font-size: 13px; color: rgba(255,255,255,0.8); }
+
+  .hc-form-body { padding: 32px; }
+
+  .form-grid { display: flex; flex-direction: column; gap: 20px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+  .form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+  .form-label .req { color: #EF4444; margin-left: 2px; }
+
+  .form-input {
+    padding: 12px 16px;
+    border: 1.5px solid #E5E7EB;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text-dark);
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .form-input:focus { border-color: var(--blue-mid); box-shadow: 0 0 0 3px rgba(26,86,255,0.1); }
+  .form-input.error { border-color: #EF4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.1); }
+
+  .form-error { font-size: 12px; color: #EF4444; display: none; margin-top: 2px; }
+  .form-group.has-error .form-error { display: block; }
+
+  .checkbox-group { display: flex; gap: 10px; flex-wrap: wrap; }
+  .checkbox-item { display: flex; align-items: center; cursor: pointer; }
+  .checkbox-item input[type="checkbox"] { display: none; }
+  .checkbox-box {
+    padding: 10px 16px;
+    border: 1.5px solid #E5E7EB;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-gray);
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--bg-gray);
+    user-select: none;
+  }
+  .checkbox-box:hover { border-color: var(--blue-mid); color: var(--blue-mid); }
+  .checkbox-item input:checked + .checkbox-box {
+    background: var(--gradient);
+    color: white;
+    border-color: transparent;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 18px;
+    background: var(--gradient);
+    color: white;
+    border: none;
+    border-radius: 100px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: inherit;
+    letter-spacing: 0.3px;
+  }
+  .btn-submit:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .btn-submit:active { transform: translateY(0); }
+
+  /* ─── SECTION 7: NUMBERS ─── */
+  #numbers {
+    padding: 100px 0;
+    background: white;
+  }
+
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 48px;
+  }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .stat-box {
+    background: var(--bg-gray);
+    border-radius: var(--radius);
+    padding: 24px;
+    border-left: 4px solid var(--blue-dark);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .stat-box:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+  .stat-num {
+    font-size: clamp(28px, 2.5vw, 38px);
+    font-weight: 900;
+    color: var(--blue-dark);
+    display: block;
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-gray);
+    margin-top: 6px;
+    display: block;
+  }
+
+  .team-img {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    background: var(--gradient);
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-lg);
+  }
+  .team-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .team-list { display: flex; flex-direction: column; gap: 10px; }
+  .team-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--text-dark);
+    font-weight: 500;
+  }
+  .team-check {
+    width: 22px;
+    height: 22px;
+    background: var(--gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .numbers-cta { text-align: center; margin-top: 64px; }
+
+  /* ─── SECTION 8: FINAL CTA ─── */
+  #contact {
+    padding: 100px 0 0;
+    background: var(--gradient-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  #contact::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -80px;
+    width: 420px;
+    height: 420px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  #contact::after {
+    content: '';
+    position: absolute;
+    bottom: 80px;
+    left: -80px;
+    width: 280px;
+    height: 280px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .contact-inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 24px 80px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .contact-h2 {
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 900;
+    color: white;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .contact-sub { font-size: 18px; color: rgba(255,255,255,0.7); margin-bottom: 48px; }
+
+  .contact-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 64px; }
+
+  .contact-divider {
+    width: 60px;
+    height: 2px;
+    background: rgba(255,255,255,0.2);
+    margin: 0 auto 48px;
+  }
+
+  .contact-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-bottom: 64px;
+  }
+
+  .contact-info-item { text-align: center; }
+  .contact-info-icon { font-size: 26px; margin-bottom: 8px; }
+  .contact-info-label { font-size: 11px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px; }
+  .contact-info-value { font-size: 15px; color: white; font-weight: 600; line-height: 1.6; }
+
+  .contact-footer {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 24px 0;
+    text-align: center;
+  }
+  .contact-footer p { font-size: 13px; color: rgba(255,255,255,0.35); }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .hero-layout { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { display: none; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .tab-grid { grid-template-columns: 1fr; gap: 32px; }
+    .tab-img { display: none; }
+    .why-cols { grid-template-columns: 1fr; }
+    .commitments { grid-template-columns: repeat(2, 1fr); }
+    .cases-grid { grid-template-columns: repeat(2, 1fr); }
+    .numbers-grid { grid-template-columns: 1fr; gap: 48px; }
+    .contact-info { grid-template-columns: 1fr; gap: 28px; }
+    .form-row { grid-template-columns: 1fr; }
+    .pain-cards { grid-template-columns: repeat(2, 1fr); }
+    .hc-layout { grid-template-columns: 1fr; }
+    .hc-left { display: none; }
+  }
+
+  @media (max-width: 768px) {
+    nav { display: none; }
+    .hero-ctas { flex-direction: column; }
+    .btn-primary, .btn-secondary { justify-content: center; }
+    .tabs-nav { width: 100%; }
+    .tab-btn { padding: 10px 12px; font-size: 12px; flex: 1; }
+    .cases-grid { grid-template-columns: 1fr 1fr; }
+    .commitments { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .hc-form-body { padding: 24px 20px; }
+    .why-ctas { flex-direction: column; align-items: center; }
+    .contact-ctas { flex-direction: column; align-items: center; }
+    .modal-metrics { flex-direction: column; }
+    .pain-cards { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .cases-grid { grid-template-columns: 1fr; }
+    .mini-cards { grid-template-columns: repeat(2, 1fr); }
+    .modal-btns { flex-direction: column; }
+    .modal-card { padding: 28px 20px; }
+    .modal-case-header { margin: -28px -20px 20px; padding: 24px 20px; }
+    .pain-cards { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ─── TOAST NOTIFICATION ─── */
+  .toast {
+    position: fixed;
+    top: 88px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: white;
+    border-radius: var(--radius);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 40px rgba(10,42,224,0.2);
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.35s, transform 0.35s;
+    max-width: 480px;
+    width: calc(100% - 48px);
+    border-left: 4px solid var(--blue-dark);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast-icon { font-size: 22px; flex-shrink: 0; }
+  .toast-msg { font-size: 15px; font-weight: 600; color: var(--text-dark); line-height: 1.4; }
+  .toast-sub { font-size: 13px; color: var(--text-gray); font-weight: 400; display: block; margin-top: 2px; }
+
+  /* ─── CID MASK ─── */
+  #inp-cid { letter-spacing: 0.5px; }
+
+  /* ─── CONTACT FORM SECTION ─── */
+  .contact-form-wrap {
+    max-width: 1100px;
+    margin: 0 auto 64px;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .contact-info-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+  }
+
+  .contact-info-card-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 24px;
+  }
+
+  .contact-detail-list { display: flex; flex-direction: column; gap: 20px; margin-bottom: 28px; }
+  .contact-detail-item { display: flex; align-items: flex-start; gap: 14px; }
+  .contact-detail-icon {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .contact-detail-label { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+  .contact-detail-value { font-size: 15px; color: white; font-weight: 600; line-height: 1.5; }
+
+  .contact-detail-divider { height: 1px; background: rgba(255,255,255,0.12); margin: 4px 0; }
+
+  .contact-quick-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .contact-quick-badge {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 100px;
+  }
+
+  .contact-form-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+  }
+
+  .contact-form-header {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 22px 28px;
+    text-align: center;
+  }
+  .contact-form-header h3 { font-size: 18px; font-weight: 800; color: white; margin-bottom: 2px; }
+  .contact-form-header p { font-size: 13px; color: rgba(255,255,255,0.7); }
+
+  .contact-form-body { padding: 28px; }
+
+  .select-input {
+    padding: 12px 16px;
+    border: 1.5px solid #E5E7EB;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text-dark);
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+    cursor: pointer;
+  }
+  .select-input:focus { border-color: var(--blue-mid); box-shadow: 0 0 0 3px rgba(26,86,255,0.1); }
+  .select-input.error { border-color: #EF4444; }
+
+  .btn-submit-contact {
+    width: 100%;
+    padding: 16px;
+    background: var(--gradient);
+    color: white;
+    border: none;
+    border-radius: 100px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: inherit;
+  }
+  .btn-submit-contact:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .btn-submit-contact:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  @media (max-width: 768px) {
+    .contact-form-wrap { grid-template-columns: 1fr; }
+    .contact-info-card { display: none; }
+  }
 </style>
 </head>
 <body>
 
-<!-- ===== Header ===== -->
-<header>
-  <div class="container">
-    <nav class="nav">
-      <a href="#" class="logo">
-        <img src="logo-seongon.png" alt="SEONGON">
-      </a>
-      <ul class="nav-menu">
-        <li><a href="#trends">Thị trường</a></li>
-        <li><a href="#pains">Bài toán</a></li>
-        <li><a href="#services">Dịch vụ</a></li>
-        <li><a href="#method">Phương pháp</a></li>
-        <li><a href="#cases">Case study</a></li>
-        <li><a href="#contact">Liên hệ</a></li>
-      </ul>
-      <div class="nav-cta">
-        <a href="tel:0901707090" class="btn btn-outline">📞 090 1707 090</a>
-        <a href="#contact" class="btn btn-primary">Tư vấn miễn phí</a>
-      </div>
+<!-- ═══════════════════════════════════════
+     STICKY HEADER
+═══════════════════════════════════════ -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#hero" class="logo"><span class="logo-seo">SEO</span><span class="logo-ngon">NGON</span></a>
+    <nav>
+      <a href="#solutions">Giải pháp</a>
+      <a href="#cases">Case Studies</a>
+      <a href="#numbers">Đội ngũ</a>
+      <a href="#contact">Liên hệ</a>
     </nav>
+    <a href="#contact" class="btn-header">Liên hệ tư vấn</a>
   </div>
 </header>
 
-<!-- ===== Hero ===== -->
-<section class="hero">
-  <div class="container">
-    <div class="hero-grid">
+<!-- ═══════════════════════════════════════
+     SECTION 1: HERO
+═══════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400" alt="" onerror="this.style.display='none'">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-layout">
+      <!-- LEFT: Text + CTAs -->
       <div>
-        <div class="hero-badge">Google Marketing Agency hàng đầu Việt Nam — từ 2012</div>
-        <h1>Hệ giải pháp <span class="highlight">Digital Ads đa kênh</span> hướng tới hiệu quả kinh doanh cuối cùng</h1>
-        <p>SEONGON đồng hành như "một đối tác tăng trưởng" — kết hợp media, content, landing page, tracking & reporting trong một chiến lược thống nhất trên Google (năng lực lõi), Facebook, TikTok, Zalo.</p>
-        <div class="hero-cta">
-          <a href="#contact" class="btn btn-primary">Nhận tư vấn chiến lược ›</a>
-          <a href="#services" class="btn btn-outline">Khám phá dịch vụ</a>
-        </div>
-        <div class="hero-stats">
-          <div>
-            <div class="stat-num">5.000+</div>
-            <div class="stat-label">Khách hàng</div>
-          </div>
-          <div>
-            <div class="stat-num">98%</div>
-            <div class="stat-label">Dự án vượt cam kết</div>
-          </div>
-          <div>
-            <div class="stat-num">120+</div>
-            <div class="stat-label">Chuyên gia HN & HCM</div>
-          </div>
-          <div>
-            <div class="stat-num">55%</div>
-            <div class="stat-label">KH tái ký &gt; 2 năm</div>
-          </div>
+        <div class="hero-badge">⭐ Google Marketing Agency #1 Việt Nam</div>
+        <h1 class="hero-h1">
+          <span class="line1">Hệ giải pháp Digital Ads toàn diện</span>
+          <span class="line2">Bứt phá doanh thu thật</span>
+        </h1>
+        <p class="hero-sub">SEONGON đồng hành cùng doanh nghiệp xây dựng và vận hành hệ Digital Ads đa nền tảng trên Google (năng lực lõi), Facebook, TikTok, Zalo và các điểm chạm số quan trọng khác.<br><br>Chúng tôi kết hợp media, content, booking, landing page, tracking và reporting trong một chiến lược thống nhất, đồng thời ứng dụng AI và tư duy data-driven để nâng cao hiệu quả từ phân tích dữ liệu, phát triển nội dung, tối ưu chiến dịch đến đo lường kết quả.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn-primary">📞 Liên hệ tư vấn miễn phí</a>
+          <a href="#healthcheck" class="btn-secondary">🔍 Kiểm tra sức khỏe tài khoản</a>
         </div>
       </div>
+      <!-- RIGHT: Ecosystem Visual -->
       <div class="hero-visual">
-        <div class="platform-cards">
-          <div class="platform-card featured">
-            <div class="platform-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        <div class="eco-wrap">
+          <div class="eco-title">Hệ sinh thái Digital Ads đồng bộ</div>
+          <div class="eco-grid">
+            <div class="eco-node">
+              <span class="eco-node-icon">🔍</span>
+              <div class="eco-node-label">Google Ads</div>
+              <div class="eco-node-sub">Search · Pmax</div>
             </div>
-            <h3>Google Ads</h3>
-            <p>Năng lực lõi — Search • PMax • Shopping • YouTube • Display</p>
+            <div class="eco-node eco-center">
+              <span class="eco-center-icon">⚡</span>
+              <div class="eco-center-label">SEONGON<br>Strategy</div>
+            </div>
+            <div class="eco-node">
+              <span class="eco-node-icon">📘</span>
+              <div class="eco-node-label">Facebook Ads</div>
+              <div class="eco-node-sub">Meta · Instagram</div>
+            </div>
+            <div class="eco-node">
+              <span class="eco-node-icon">🎵</span>
+              <div class="eco-node-label">TikTok Ads</div>
+              <div class="eco-node-sub">Conversion · Spark</div>
+            </div>
+            <div class="eco-node">
+              <span class="eco-node-icon">📊</span>
+              <div class="eco-node-label">Tracking</div>
+              <div class="eco-node-sub">GA4 · GTM · CRM</div>
+            </div>
+            <div class="eco-node">
+              <span class="eco-node-icon">🌐</span>
+              <div class="eco-node-label">Landing Page</div>
+              <div class="eco-node-sub">Content · Creative</div>
+            </div>
           </div>
-          <div class="platform-card">
-            <div class="platform-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          <div class="eco-result">
+            <div>
+              <div class="eco-result-text">Doanh thu tăng trưởng bứt phá</div>
+              <div class="eco-bars">
+                <div class="eco-bar"></div>
+                <div class="eco-bar"></div>
+                <div class="eco-bar"></div>
+                <div class="eco-bar"></div>
+                <div class="eco-bar"></div>
+                <div class="eco-bar"></div>
+              </div>
             </div>
-            <h3>Facebook Ads</h3>
-            <p>Meta — Conversion & Branding</p>
-          </div>
-          <div class="platform-card">
-            <div class="platform-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24"><path fill="#000" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.65a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.08z"/></svg>
-            </div>
-            <h3>TikTok Ads</h3>
-            <p>Spark Ads & Shop</p>
+            <div class="eco-result-arrow">↑</div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- ===== Trends ===== -->
-<section class="trends" id="trends">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Toàn cảnh thị trường</span>
-      <h2 class="section-title">5 chuyển dịch định hình lại Digital Ads hiện nay</h2>
-      <p class="section-subtitle">Bối cảnh mới đòi hỏi doanh nghiệp phải thay đổi tư duy & cách triển khai quảng cáo số.</p>
-    </div>
-    <div class="trends-grid">
-      <div class="trend-card">
-        <div class="trend-num">1</div>
-        <h4>Thị trường Digital phân mảnh</h4>
-        <p>Người dùng phân tán trên nhiều nền tảng, định dạng và ngữ cảnh tiếp cận khác nhau.</p>
+    <!-- STATS BAR -->
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">5.000+</span>
+        <span class="hero-stat-label">Khách hàng</span>
       </div>
-      <div class="trend-card">
-        <div class="trend-num">2</div>
-        <h4>Hành trình khách hàng đa điểm chạm</h4>
-        <p>Quyết định mua hàng được hình thành qua nhiều lần tương tác, không còn theo lộ trình tuyến tính.</p>
+      <div class="hero-stat">
+        <span class="hero-stat-num">98%</span>
+        <span class="hero-stat-label">Vượt cam kết</span>
       </div>
-      <div class="trend-card">
-        <div class="trend-num">3</div>
-        <h4>AI thay đổi cuộc chơi</h4>
-        <p>AI thay đổi cả hành vi người dùng lẫn cách nền tảng phân phối, tối ưu và mở rộng quảng cáo.</p>
+      <div class="hero-stat">
+        <span class="hero-stat-num">13+</span>
+        <span class="hero-stat-label">Năm kinh nghiệm</span>
       </div>
-      <div class="trend-card">
-        <div class="trend-num">4</div>
-        <h4>Full-funnel & Full-service tất yếu</h4>
-        <p>Tăng trưởng bền vững cần Branding & Performance cùng hệ giải pháp đồng bộ.</p>
-      </div>
-      <div class="trend-card">
-        <div class="trend-num">5</div>
-        <h4>Đo lường là nền cho data-driven</h4>
-        <p>Giúp doanh nghiệp ra quyết định chính xác và tối ưu tăng trưởng dựa trên dữ liệu.</p>
+      <div class="hero-stat">
+        <span class="hero-stat-num">120+</span>
+        <span class="hero-stat-label">Chuyên gia</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== Pain Points (4 nhóm) ===== -->
-<section class="pains" id="pains">
+<!-- ═══════════════════════════════════════
+     SECTION 2: BÀI TOÁN
+═══════════════════════════════════════ -->
+<section id="pain">
   <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Bài toán doanh nghiệp</span>
-      <h2 class="section-title">4 nhóm bài toán cản trở hiệu quả Digital Ads</h2>
-      <p class="section-subtitle">Đây là những vấn đề SEONGON đã nhận diện và giải quyết cho hơn 5.000 doanh nghiệp khi triển khai quảng cáo đa kênh.</p>
+    <div class="pain-header reveal">
+      <div class="section-tag">Bài toán thường gặp</div>
+      <h2 class="section-title">Những bài toán cản trở hiệu quả<br>Digital Ads của bạn</h2>
     </div>
-    <div class="pains-grid">
-      <div class="pain-group">
-        <div class="num">1</div>
-        <h4>Bài toán Chiến lược</h4>
-        <ul class="pain-list">
-          <li>Chưa rõ nên ưu tiên Branding hay Performance</li>
-          <li>Thiếu tư duy full-funnel & full-service</li>
-          <li>Vai trò từng nền tảng chưa rõ</li>
-          <li>Ngân sách phân bổ chưa tối ưu</li>
+
+    <div class="pain-cards reveal">
+
+      <div class="pain-card white">
+        <span class="pain-card-emoji">🔧</span>
+        <div class="pain-card-title">Bài toán Triển khai</div>
+        <ul class="pain-card-list">
+          <li><span class="pain-bullet"></span>Kênh chạy rời rạc, thiếu liên kết chiến lược</li>
+          <li><span class="pain-bullet"></span>Nội dung quảng cáo chưa đủ mạnh, thiếu khác biệt</li>
+          <li><span class="pain-bullet"></span>Landing page chưa tối ưu cho chuyển đổi</li>
+          <li><span class="pain-bullet"></span>Media và creative thiếu phối hợp đồng bộ</li>
         </ul>
       </div>
-      <div class="pain-group">
-        <div class="num">2</div>
-        <h4>Bài toán Triển khai</h4>
-        <ul class="pain-list">
-          <li>Kênh chạy rời rạc, không đồng bộ</li>
-          <li>Nội dung chưa đủ mạnh</li>
-          <li>Landing page chưa tối ưu</li>
-          <li>Thiếu phối hợp giữa media và creative</li>
+
+      <div class="pain-card blue">
+        <span class="pain-card-emoji">📉</span>
+        <div class="pain-card-title">Bài toán Hiệu quả</div>
+        <ul class="pain-card-list">
+          <li><span class="pain-bullet"></span>CPL/CPA cao và không có xu hướng giảm</li>
+          <li><span class="pain-bullet"></span>Lead nhiều nhưng chất lượng thấp, chốt kém</li>
+          <li><span class="pain-bullet"></span>Tỷ lệ chuyển đổi đi ngang dù tăng ngân sách</li>
+          <li><span class="pain-bullet"></span>Scale lên thì hiệu quả không giữ được</li>
         </ul>
       </div>
-      <div class="pain-group">
-        <div class="num">3</div>
-        <h4>Bài toán Hiệu quả</h4>
-        <ul class="pain-list">
-          <li>CPL/CPA/CPS cao</li>
-          <li>Lead chưa chất lượng</li>
-          <li>Chuyển đổi thấp, doanh thu & lợi nhuận thực tế kém</li>
-          <li>Khó scale, càng làm càng lỗ</li>
+
+      <div class="pain-card white">
+        <span class="pain-card-emoji">🎯</span>
+        <div class="pain-card-title">Bài toán Chiến lược</div>
+        <ul class="pain-card-list">
+          <li><span class="pain-bullet"></span>Chưa rõ ưu tiên Branding hay Performance</li>
+          <li><span class="pain-bullet"></span>Thiếu tư duy full-funnel, chỉ chăm đáy phễu</li>
+          <li><span class="pain-bullet"></span>Ngân sách phân bổ theo cảm tính, không có data</li>
+          <li><span class="pain-bullet"></span>Khó scale bền vững theo từng giai đoạn</li>
         </ul>
       </div>
-      <div class="pain-group">
-        <div class="num">4</div>
-        <h4>Bài toán Đo lường & Quản trị</h4>
-        <ul class="pain-list">
-          <li>Tracking chưa chuẩn</li>
-          <li>Báo cáo nặng số liệu, nhẹ hành động</li>
-          <li>Khó chứng minh hiệu quả kinh doanh</li>
-          <li>Khó ra quyết định nhanh</li>
+
+      <div class="pain-card blue">
+        <span class="pain-card-emoji">📊</span>
+        <div class="pain-card-title">Bài toán Đo lường</div>
+        <ul class="pain-card-list">
+          <li><span class="pain-bullet"></span>Tracking chưa cài đúng — mất data conversion</li>
+          <li><span class="pain-bullet"></span>Báo cáo nặng số liệu, nhẹ hành động cụ thể</li>
+          <li><span class="pain-bullet"></span>Không có dashboard real-time để quyết định nhanh</li>
+          <li><span class="pain-bullet"></span>Không kết nối được ads với doanh thu thực tế</li>
         </ul>
       </div>
+
+    </div>
+
+    <div class="pain-cta reveal">
+      <p><strong>Tài khoản của bạn đang gặp vấn đề nào?</strong> Để chuyên gia SEONGON phân tích miễn phí.</p>
+      <button class="btn-small" onclick="scrollToId('healthcheck')">🔍 Kiểm tra miễn phí →</button>
     </div>
   </div>
 </section>
 
-<!-- ===== Need Partner ===== -->
-<section class="partner">
+<!-- ═══════════════════════════════════════
+     SECTION 3: GIẢI PHÁP
+═══════════════════════════════════════ -->
+<section id="solutions">
   <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Doanh nghiệp cần gì?</span>
-      <h2 class="section-title">"Một đối tác" có thể giải bài toán tổng thể</h2>
-      <p class="section-subtitle">Không phải nhiều đơn vị rời rạc cho từng kênh, từng giai đoạn — mà là một đối tác đủ năng lực đồng hành toàn diện.</p>
-    </div>
-    <div class="partner-grid">
-      <div class="partner-col no">
-        <span class="partner-label">Không cần</span>
-        <h3>Một tập hợp các "thợ kỹ thuật"</h3>
-        <ul class="partner-list">
-          <li>Một team Media chỉ chạy quảng cáo Google/Facebook/TikTok/Zalo</li>
-          <li>Một đơn vị làm Content & Creative riêng: copy, design, video, booking</li>
-          <li>Một người làm dashboard, báo cáo và tổng hợp số liệu riêng</li>
-          <li>Nhiều đối tác khác nhau cho từng chiến dịch, từng nền tảng, từng giai đoạn</li>
-        </ul>
-      </div>
-      <div class="partner-col yes">
-        <span class="partner-label">Thực sự cần</span>
-        <h3>Một đối tác tăng trưởng toàn diện</h3>
-        <ul class="partner-list">
-          <li>Hiểu đúng mục tiêu kinh doanh và bài toán tăng trưởng</li>
-          <li>Xây dựng chiến lược full-funnel phù hợp với từng giai đoạn</li>
-          <li>Phối hợp hiệu quả giữa nhiều nền tảng và nhiều điểm chạm</li>
-          <li>Kết nối media với content, landing page, booking và dữ liệu</li>
-          <li>Thiết lập hệ thống tracking, dashboard và reporting rõ ràng</li>
-          <li>Tối ưu liên tục dựa trên hiệu quả thực tế, không chỉ chỉ số bề nổi</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Services Tabs ===== -->
-<section class="services" id="services">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Hệ giải pháp Digital Ads</span>
-      <h2 class="section-title">Một đội ngũ — Toàn bộ kênh quảng cáo</h2>
-      <p class="section-subtitle">Mỗi kênh đều bao gồm <strong>Performance Ads</strong> (Lead-gen, đơn hàng, ROAS) + <strong>Branding Ads</strong> (độ phủ, ghi nhớ thương hiệu) + <strong>Supporting Layer</strong> (Content, Landing Page, Tracking, Reporting).</p>
+    <div class="reveal">
+      <div class="section-tag">Giải pháp toàn diện</div>
+      <h2 class="section-title">Hệ giải pháp Digital Ads toàn diện của SEONGON</h2>
     </div>
 
-    <div class="service-tabs">
-      <button class="tab-btn active" data-tab="google">
-        <svg class="tab-icon" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-        Google Ads
-      </button>
-      <button class="tab-btn" data-tab="facebook">
-        <svg class="tab-icon" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-        Facebook Ads
-      </button>
-      <button class="tab-btn" data-tab="tiktok">
-        <svg class="tab-icon" viewBox="0 0 24 24"><path fill="#000" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.65a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.08z"/></svg>
-        TikTok Ads
-      </button>
+    <div class="tabs-nav reveal">
+      <button class="tab-btn active" onclick="switchTab(this,'performance')">Performance Ads</button>
+      <button class="tab-btn" onclick="switchTab(this,'branding')">Branding Ads</button>
+      <button class="tab-btn" onclick="switchTab(this,'supporting')">Supporting Layer</button>
     </div>
 
-    <!-- Google Ads Tab -->
-    <div class="tab-content active" data-content="google">
-      <div class="service-hero google">
+    <!-- TAB: PERFORMANCE ADS -->
+    <div class="tab-panel active" id="tab-performance">
+      <div class="tab-grid">
         <div>
-          <div class="service-tag-row">
-            <span class="service-tag google">★ Năng lực lõi</span>
-            <span class="service-tag google">Google Premier Partner</span>
-            <span class="service-tag google">Top đầu Việt Nam</span>
+          <h3 style="font-size:24px;font-weight:800;margin-bottom:16px;color:var(--text-dark)">Performance Ads</h3>
+          <div class="tab-meta">
+            <div class="tab-meta-item"><strong>Mục tiêu:</strong> Lead-gen, đơn hàng, doanh thu, ROAS</div>
+            <div class="tab-meta-item"><strong>Kênh:</strong> Google Search, Performance Max, Facebook Conversion, TikTok Conversion, Zalo Lead</div>
           </div>
-          <h3>Google Ads — Bứt phá doanh thu trên toàn hệ sinh thái Google</h3>
-          <p class="lead">Tiếp cận chính xác khách hàng đang chủ động tìm kiếm sản phẩm/dịch vụ. Kết hợp Performance + Branding trên Search, Display, Shopping, YouTube, Performance Max & Demand Gen.</p>
-          <div class="service-stats">
-            <div class="stat">
-              <div class="stat-num" style="color: var(--google);">98%</div>
-              <div class="stat-label">Dự án vượt cam kết</div>
+          <div class="checklist">
+            <div class="checklist-item">
+              <div class="check-icon">✓</div>
+              <span>Setup chuẩn chuyên gia từ cấu trúc tài khoản đến creative — không bỏ sót bước nào</span>
             </div>
-            <div class="stat">
-              <div class="stat-num" style="color: var(--google);">900+</div>
-              <div class="stat-label">Website top 1 Google</div>
+            <div class="checklist-item">
+              <div class="check-icon">✓</div>
+              <span>Đo lường đúng và đủ — nền tảng vững chắc để tối ưu dựa trên data thực</span>
             </div>
-            <div class="stat">
-              <div class="stat-num" style="color: var(--google);">200%</div>
-              <div class="stat-label">KH tiềm năng tăng</div>
+            <div class="checklist-item">
+              <div class="check-icon">✓</div>
+              <span>Tối ưu liên tục hướng đến lợi nhuận thực, không chỉ KPI bề nổi</span>
             </div>
           </div>
+          <button class="btn-small" onclick="scrollToId('contact')">Tư vấn Performance Ads →</button>
         </div>
-        <div class="visual">
-          <h4>HỆ SINH THÁI GOOGLE</h4>
-          <div class="channel-grid">
-            <div class="ch">🔍 Search Ads</div>
-            <div class="ch">⚡ Performance Max</div>
-            <div class="ch">🛍️ Shopping Ads</div>
-            <div class="ch">▶️ YouTube Ads</div>
-            <div class="ch">🖼️ Display (GDN)</div>
-            <div class="ch">📱 App Ads</div>
-            <div class="ch">💎 Demand Gen</div>
-            <div class="ch featured">🎯 Smart Bidding</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="service-types">
-        <div class="service-type perf">
-          <span class="service-type-label">Performance Ads</span>
-          <h5>Lead-gen, đơn hàng, doanh thu, ROAS</h5>
-          <p>Kênh sử dụng: Google Search, Performance Max, Shopping, Demand Gen.</p>
-          <ul>
-            <li>Tối ưu theo qualified lead, không chỉ raw lead</li>
-            <li>Smart Bidding (tCPA/tROAS) + First-party Data</li>
-            <li>GCLID, Enhanced Conversions, OCT/OCI</li>
-          </ul>
-        </div>
-        <div class="service-type brand">
-          <span class="service-type-label">Branding Ads</span>
-          <h5>Tăng nhận biết, độ phủ, ghi nhớ, độ tin cậy</h5>
-          <p>Kênh sử dụng: Google Display Network, YouTube TrueView, Demand Gen.</p>
-          <ul>
-            <li>Reach, frequency, video views, engagement</li>
-            <li>Always-on + Campaign-based theo mùa vụ</li>
-            <li>DCO & Predictive Audience Targeting</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feat-icon">🎯</div>
-          <h4>Tối ưu chuyển đổi thực</h4>
-          <p>Đo đến qualified lead, customer, disbursement — không tối ưu click bề mặt.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">🤖</div>
-          <h4>Tiên phong AI features</h4>
-          <p>Smart GDN, Smart Shopping, Performance Max, Demand Gen, Smart Bidding.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">⚙️</div>
-          <h4>Cấu trúc tài khoản chuẩn</h4>
-          <p>Logic campaign, phân nhóm đối tượng, audience, ngân sách chuẩn chuyên gia.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">📊</div>
-          <h4>Đo lường nâng cao</h4>
-          <p>Enhanced Conversions, OCT/OCI, server-side tracking, cookieless ready.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">🚫</div>
-          <h4>Negative Keywords sâu</h4>
-          <p>Loại bỏ nhu cầu không phù hợp, tập trung vào high-intent & branded.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">📈</div>
-          <h4>Scale ngân sách lớn</h4>
-          <p>Đã chứng minh ở khách hàng có ngân sách hàng tỷ đồng/tháng (Lotte Finance, Sun World).</p>
+        <div class="tab-img">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800" alt="Performance Ads" onerror="this.style.display='none'">
         </div>
       </div>
     </div>
 
-    <!-- Facebook Ads Tab -->
-    <div class="tab-content" data-content="facebook">
-      <div class="service-hero facebook">
+    <!-- TAB: BRANDING ADS -->
+    <div class="tab-panel" id="tab-branding">
+      <div class="tab-grid">
         <div>
-          <div class="service-tag-row">
-            <span class="service-tag facebook">Meta Business Partner</span>
-            <span class="service-tag facebook">Conversion-focused</span>
-            <span class="service-tag facebook">Multi-format Creative</span>
+          <h3 style="font-size:24px;font-weight:800;margin-bottom:16px;color:var(--text-dark)">Branding Ads</h3>
+          <div class="tab-meta">
+            <div class="tab-meta-item"><strong>Mục tiêu:</strong> Tăng nhận biết, độ phủ, ghi nhớ thương hiệu</div>
+            <div class="tab-meta-item"><strong>Kênh:</strong> Google Display/YouTube, Facebook/Instagram, TikTok, Zalo, Booking KOL/KOC/PR</div>
           </div>
-          <h3>Facebook & Instagram Ads — Tạo nhu cầu, khuếch đại tương tác, kích cầu chuyển đổi</h3>
-          <p class="lead">Tận dụng Machine Learning của Meta + tệp dữ liệu nội bộ để tối ưu CPC, mở rộng độ phủ thương hiệu và đẩy chuyển đổi với chi phí cạnh tranh.</p>
-          <div class="service-stats">
-            <div class="stat">
-              <div class="stat-num" style="color: var(--facebook);">300%</div>
-              <div class="stat-label">Tăng tương tác (Vitto)</div>
+          <p style="font-size:14px;color:var(--text-gray);margin-bottom:4px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase">Quy trình triển khai</p>
+          <div class="timeline">
+            <div class="timeline-step">
+              <div class="timeline-dot">1</div>
+              <div class="timeline-label">Strategic</div>
             </div>
-            <div class="stat">
-              <div class="stat-num" style="color: var(--facebook);">25%</div>
-              <div class="stat-label">Time onsite tăng</div>
+            <div class="timeline-step">
+              <div class="timeline-dot">2</div>
+              <div class="timeline-label">Research</div>
             </div>
-            <div class="stat">
-              <div class="stat-num" style="color: var(--facebook);">12.000+</div>
-              <div class="stat-label">Creative/năm</div>
+            <div class="timeline-step">
+              <div class="timeline-dot">3</div>
+              <div class="timeline-label">Content Creative</div>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-dot">4</div>
+              <div class="timeline-label">Management & Report</div>
             </div>
           </div>
+          <button class="btn-small" onclick="scrollToId('contact')">Tư vấn Branding Ads →</button>
         </div>
-        <div class="visual">
-          <h4>HỆ SINH THÁI META</h4>
-          <div class="channel-grid">
-            <div class="ch">📰 Feed Ads</div>
-            <div class="ch">📱 Stories & Reels</div>
-            <div class="ch">🛒 Shop Ads</div>
-            <div class="ch">💬 Messenger</div>
-            <div class="ch">📸 Instagram Ads</div>
-            <div class="ch">🎬 Video Ads</div>
-            <div class="ch">🎯 Lookalike</div>
-            <div class="ch featured">🔁 Conversion API</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="service-types">
-        <div class="service-type perf">
-          <span class="service-type-label">Performance Ads</span>
-          <h5>Lead, đơn hàng, message, doanh thu</h5>
-          <p>Kênh sử dụng: Facebook Conversion, Lead Form, Messenger Ads.</p>
-          <ul>
-            <li>Pixel + CAPI tracking đầy đủ trong kỷ nguyên iOS 14+</li>
-            <li>Custom Audience, Lookalike, Detail Targeting</li>
-            <li>A/B test creative & audience liên tục</li>
-          </ul>
-        </div>
-        <div class="service-type brand">
-          <span class="service-type-label">Branding Ads</span>
-          <h5>Awareness, video views, engagement</h5>
-          <p>Kênh sử dụng: Facebook/Instagram Feed, Stories, Reels, Booking.</p>
-          <ul>
-            <li>Post Engagement + Traffic Drive tạo hiệu ứng đám đông</li>
-            <li>Phân tách chiến dịch theo vùng miền & sở thích</li>
-            <li>Cá nhân hóa thông điệp theo nhóm khách hàng</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feat-icon">🎨</div>
-          <h4>Creative đa định dạng</h4>
-          <p>Đội in-house sản xuất video, ảnh, copy chuẩn insight thị trường Việt.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">👥</div>
-          <h4>Audience Targeting tinh vi</h4>
-          <p>Custom Audience, Lookalike, Detail Targeting kết hợp first-party data.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">🔄</div>
-          <h4>Full-funnel retargeting</h4>
-          <p>Awareness → Consideration → Conversion → Loyalty đồng bộ.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">📲</div>
-          <h4>CAPI & Pixel chuẩn</h4>
-          <p>Conversion API + Pixel + Server-side tracking, thích ứng cookieless.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">🛡️</div>
-          <h4>Quản trị tài khoản an toàn</h4>
-          <p>Tuân thủ chính sách Meta, hạn chế rủi ro disable tài khoản.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">🧪</div>
-          <h4>A/B Testing liên tục</h4>
-          <p>Test creative, copy, audience, placement — luôn tìm winning combination.</p>
+        <div class="tab-img">
+          <img src="https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=800" alt="Branding Ads" onerror="this.style.display='none'">
         </div>
       </div>
     </div>
 
-    <!-- TikTok Ads Tab -->
-    <div class="tab-content" data-content="tiktok">
-      <div class="service-hero tiktok">
+    <!-- TAB: SUPPORTING LAYER -->
+    <div class="tab-panel" id="tab-supporting">
+      <div class="tab-grid">
         <div>
-          <div class="service-tag-row">
-            <span class="service-tag tiktok">TikTok Marketing Partner</span>
-            <span class="service-tag tiktok">Shop Operation</span>
-            <span class="service-tag tiktok">KOC/KOL Network</span>
+          <h3 style="font-size:24px;font-weight:800;margin-bottom:16px;color:var(--text-dark)">Supporting Layer</h3>
+          <p style="color:var(--text-gray);font-size:15px;margin-bottom:8px">Hạ tầng nền tảng tạo ra hiệu quả toàn diện cho mọi chiến dịch quảng cáo của bạn.</p>
+          <div class="mini-cards">
+            <div class="mini-card"><span class="card-emoji">📝</span>Content & Creative</div>
+            <div class="mini-card"><span class="card-emoji">🌐</span>Website & Landing Page</div>
+            <div class="mini-card"><span class="card-emoji">📣</span>Booking KOL/KOC</div>
+            <div class="mini-card"><span class="card-emoji">📏</span>Tracking & Measurement</div>
+            <div class="mini-card"><span class="card-emoji">📊</span>Dashboard & Report</div>
           </div>
-          <h3>TikTok Ads — Bắt trend, viral, scale doanh thu đột phá</h3>
-          <p class="lead">Khai thác kênh phát triển nhanh nhất tại Việt Nam. Kết hợp TikTok Ads + KOC/KOL + Livestream + TikTok Shop giúp thương hiệu tăng trưởng đột phá — đã chứng minh ở Na An Food (ROAS 495%).</p>
-          <div class="service-stats">
-            <div class="stat">
-              <div class="stat-num" style="color: var(--tiktok);">495%</div>
-              <div class="stat-label">ROAS (Na An)</div>
+          <button class="btn-small" onclick="scrollToId('contact')">Tư vấn giải pháp phù hợp →</button>
+        </div>
+        <div class="tab-img">
+          <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800" alt="Supporting Layer" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 4: TẠI SAO SEONGON
+═══════════════════════════════════════ -->
+<section id="why">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Điểm khác biệt</div>
+      <h2 class="section-title">Tại sao 5.000+ doanh nghiệp chọn SEONGON?</h2>
+    </div>
+
+    <div class="why-cols">
+      <div class="why-col why-col-no" id="whyColNo">
+        <div class="why-col-title">✗ KHÔNG cần</div>
+        <div class="why-list">
+          <div class="why-item"><span class="why-item-icon">✗</span>Nhiều agency chạy từng kênh riêng lẻ</div>
+          <div class="why-item"><span class="why-item-icon">✗</span>Đơn vị content/creative tách rời khỏi media</div>
+          <div class="why-item"><span class="why-item-icon">✗</span>Người làm dashboard và báo cáo riêng biệt</div>
+          <div class="why-item"><span class="why-item-icon">✗</span>Nhiều đối tác khác nhau mỗi chiến dịch</div>
+        </div>
+      </div>
+      <div class="why-col why-col-yes right" id="whyColYes">
+        <div class="why-col-title">✅ Thực sự CẦN</div>
+        <div class="why-list">
+          <div class="why-item"><span class="why-item-icon">✅</span>Hiểu đúng mục tiêu kinh doanh và bài toán tăng trưởng</div>
+          <div class="why-item"><span class="why-item-icon">✅</span>Chiến lược full-funnel phù hợp từng giai đoạn</div>
+          <div class="why-item"><span class="why-item-icon">✅</span>Phối hợp hiệu quả đa nền tảng và đa điểm chạm</div>
+          <div class="why-item"><span class="why-item-icon">✅</span>Kết nối media, content, landing page, tracking và data</div>
+          <div class="why-item"><span class="why-item-icon">✅</span>Tối ưu liên tục dựa trên hiệu quả thực tế</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="commitments reveal">
+      <div class="commitment">
+        <div class="commitment-icon">📐</div>
+        <div>
+          <div class="commitment-title">Đo lường chuẩn</div>
+          <div class="commitment-desc">Tracking đúng và đủ — mọi quyết định đều dựa trên data thực</div>
+        </div>
+      </div>
+      <div class="commitment">
+        <div class="commitment-icon">🔗</div>
+        <div>
+          <div class="commitment-title">Vận hành đồng bộ</div>
+          <div class="commitment-desc">Media, content, LP, tracking phối hợp nhịp nhàng dưới một mái nhà</div>
+        </div>
+      </div>
+      <div class="commitment">
+        <div class="commitment-icon">🌐</div>
+        <div>
+          <div class="commitment-title">Chiến lược đa kênh</div>
+          <div class="commitment-desc">Google, Facebook, TikTok, Zalo — full-funnel trong một chiến lược</div>
+        </div>
+      </div>
+      <div class="commitment">
+        <div class="commitment-icon">💰</div>
+        <div>
+          <div class="commitment-title">Minh bạch chi phí</div>
+          <div class="commitment-desc">Báo cáo rõ ràng từng đồng ngân sách, cam kết không phí ẩn</div>
+        </div>
+      </div>
+      <div class="commitment">
+        <div class="commitment-icon">📊</div>
+        <div>
+          <div class="commitment-title">Báo cáo real-time</div>
+          <div class="commitment-desc">Dashboard live, cập nhật liên tục — ra quyết định nhanh hơn</div>
+        </div>
+      </div>
+      <div class="commitment">
+        <div class="commitment-icon">🎯</div>
+        <div>
+          <div class="commitment-title">Hướng tới lợi nhuận thực</div>
+          <div class="commitment-desc">Không chạy theo KPI bề nổi — tập trung vào doanh thu thực</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-box reveal">
+      <p class="quote-text">"SEONGON chỉ thành công khi khách hàng thành công"</p>
+      <p class="quote-author">— Ông Lưu Trọng Hiếu, Giám đốc SEONGON</p>
+    </div>
+
+    <div class="why-ctas reveal">
+      <a href="#contact" class="btn-blue">Bắt đầu hành trình tăng trưởng →</a>
+      <button class="btn-outline-blue" onclick="scrollToId('healthcheck')">🔍 Kiểm tra tài khoản miễn phí →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 5: CASE STUDIES
+═══════════════════════════════════════ -->
+<section id="cases">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Case Studies</div>
+      <h2 class="section-title">Kết quả thực tế từ khách hàng SEONGON</h2>
+    </div>
+
+    <div class="filter-pills reveal">
+      <button class="filter-pill active" onclick="filterCases(this,'all')">Tất cả</button>
+      <button class="filter-pill" onclick="filterCases(this,'tài chính')">Tài chính</button>
+      <button class="filter-pill" onclick="filterCases(this,'giáo dục')">Giáo dục</button>
+      <button class="filter-pill" onclick="filterCases(this,'f&b')">F&B</button>
+      <button class="filter-pill" onclick="filterCases(this,'bất động sản')">Bất động sản</button>
+      <button class="filter-pill" onclick="filterCases(this,'bán lẻ')">Bán lẻ</button>
+      <button class="filter-pill" onclick="filterCases(this,'du lịch')">Du lịch</button>
+      <button class="filter-pill" onclick="filterCases(this,'sức khỏe')">Sức khỏe</button>
+    </div>
+
+    <div class="cases-grid" id="casesGrid">
+
+      <div class="case-card" data-industry="tài chính" onclick="openCaseModal(this)">
+        <div class="case-header">
+          <div class="case-client">LOTTE FINANCE</div>
+          <span class="case-badge">Tài chính</span>
+        </div>
+        <div class="case-body">
+          <p class="case-context">Scale lead toàn quốc với chi phí tối ưu trên nhiều kênh song song</p>
+          <div class="case-metrics">
+            <div class="case-metric">
+              <span class="case-metric-num">178%</span>
+              <span class="case-metric-label">Lead đạt kế hoạch</span>
             </div>
-            <div class="stat">
-              <div class="stat-num" style="color: var(--tiktok);">9.900%</div>
-              <div class="stat-label">Tăng trưởng đơn hàng</div>
-            </div>
-            <div class="stat">
-              <div class="stat-num" style="color: var(--tiktok);">68.9%</div>
-              <div class="stat-label">Đóng góp video views</div>
+            <div class="case-metric">
+              <span class="case-metric-num">-28.6%</span>
+              <span class="case-metric-label">CPQL tối ưu hơn</span>
             </div>
           </div>
+          <button class="case-card-btn">Xem chi tiết →</button>
         </div>
-        <div class="visual">
-          <h4>HỆ SINH THÁI TIKTOK</h4>
-          <div class="channel-grid">
-            <div class="ch">⚡ Spark Ads</div>
-            <div class="ch">🛍️ TikTok Shop</div>
-            <div class="ch">📺 In-Feed Ads</div>
-            <div class="ch">🎤 TopView</div>
-            <div class="ch">🔴 Live Shopping</div>
-            <div class="ch">⭐ Brand Takeover</div>
-            <div class="ch">🤝 KOC/KOL Booking</div>
-            <div class="ch featured">🚀 Smart+ Campaign</div>
+        <span style="display:none" class="case-detail">SEONGON triển khai chiến lược đa kênh Google + Facebook với cơ chế bidding thông minh, tối ưu CPL liên tục và đảm bảo chất lượng lead đạt chuẩn đội sales của LOTTE FINANCE. Kết quả vượt kế hoạch 178% với chi phí mỗi lead chất lượng thấp hơn 28.6% so với mục tiêu.</span>
+      </div>
+
+      <div class="case-card" data-industry="bán lẻ" onclick="openCaseModal(this)">
+        <div class="case-header">
+          <div class="case-client">SIM THĂNG LONG</div>
+          <span class="case-badge">Bán lẻ</span>
+        </div>
+        <div class="case-body">
+          <p class="case-context">Tăng trưởng mạnh từ tài khoản Google Ads tự chạy kém hiệu quả</p>
+          <div class="case-metrics">
+            <div class="case-metric">
+              <span class="case-metric-num">915%</span>
+              <span class="case-metric-label">Lead tăng</span>
+            </div>
+            <div class="case-metric">
+              <span class="case-metric-num">Top 1</span>
+              <span class="case-metric-label">Từ khóa thương hiệu</span>
+            </div>
+          </div>
+          <button class="case-card-btn">Xem chi tiết →</button>
+        </div>
+        <span style="display:none" class="case-detail">Tái cấu trúc hoàn toàn tài khoản Google Ads, chuẩn hóa tracking, xây dựng chiến lược từ khóa thương hiệu và ngành — đưa Sim Thăng Long chiếm vị trí top 1 trên SERP và tăng lead lên 915% so với trước khi hợp tác.</span>
+      </div>
+
+      <div class="case-card" data-industry="giáo dục" onclick="openCaseModal(this)">
+        <div class="case-header">
+          <div class="case-client">TMU – ĐH THƯƠNG MẠI</div>
+          <span class="case-badge">Giáo dục</span>
+        </div>
+        <div class="case-body">
+          <p class="case-context">Tăng hồ sơ tuyển sinh mùa 2025 với ngân sách tối ưu</p>
+          <div class="case-metrics">
+            <div class="case-metric">
+              <span class="case-metric-num">+122%</span>
+              <span class="case-metric-label">Hồ sơ tăng</span>
+            </div>
+            <div class="case-metric">
+              <span class="case-metric-num">-20%</span>
+              <span class="case-metric-label">Chi phí/hồ sơ</span>
+            </div>
+          </div>
+          <button class="case-card-btn">Xem chi tiết →</button>
+        </div>
+        <span style="display:none" class="case-detail">SEONGON xây dựng chiến lược full-funnel cho mùa tuyển sinh: nhận biết thương hiệu, nuôi dưỡng lead, remarketing chuyển đổi — kết hợp Google Search, YouTube và Facebook. Hồ sơ tăng 122% trong khi chi phí mỗi hồ sơ giảm 20%.</span>
+      </div>
+
+      <div class="case-card" data-industry="bán lẻ" onclick="openCaseModal(this)">
+        <div class="case-header">
+          <div class="case-client">VITTO</div>
+          <span class="case-badge">Bán lẻ</span>
+        </div>
+        <div class="case-body">
+          <p class="case-context">Tăng hiện diện số cho thương hiệu gạch ốp lát cao cấp</p>
+          <div class="case-metrics">
+            <div class="case-metric">
+              <span class="case-metric-num">+300%</span>
+              <span class="case-metric-label">Tương tác Fanpage</span>
+            </div>
+            <div class="case-metric">
+              <span class="case-metric-num">+25%</span>
+              <span class="case-metric-label">Thời gian onsite</span>
+            </div>
+          </div>
+          <button class="case-card-btn">Xem chi tiết →</button>
+        </div>
+        <span style="display:none" class="case-detail">Kết hợp chiến lược Branding + Content Marketing giúp VITTO xây dựng nhận diện thương hiệu mạnh trên mạng xã hội, tăng tương tác Fanpage 300% và cải thiện chất lượng traffic về website với thời gian onsite tăng 25%.</span>
+      </div>
+
+      <div class="case-card" data-industry="f&b" onclick="openCaseModal(this)">
+        <div class="case-header">
+          <div class="case-client">NAAN FOOD</div>
+          <span class="case-badge">F&B</span>
+        </div>
+        <div class="case-body">
+          <p class="case-context">Brand F&B mới, chưa từng bán hàng online — xây từ đầu</p>
+          <div class="case-metrics">
+            <div class="case-metric">
+              <span class="case-metric-num">7.900%</span>
+              <span class="case-metric-label">Đơn hàng tăng</span>
+            </div>
+            <div class="case-metric">
+              <span class="case-metric-num">495%</span>
+              <span class="case-metric-label">ROAS đạt được</span>
+            </div>
+          </div>
+          <button class="case-card-btn">Xem chi tiết →</button>
+        </div>
+        <span style="display:none" class="case-detail">Từ zero, SEONGON xây dựng toàn bộ hệ thống bán hàng online: landing page, pixel tracking, chiến dịch Facebook Conversion & Google Shopping — đưa NAAN Food từ brand mới lạ thành hiện tượng bán hàng online với ROAS 495%.</span>
+      </div>
+
+      <div class="case-card" data-industry="du lịch" onclick="openCaseModal(this)">
+        <div class="case-header">
+          <div class="case-client">THE GRAND HO TRAM</div>
+          <span class="case-badge">Du lịch</span>
+        </div>
+        <div class="case-body">
+          <p class="case-context">Tăng lead đặt phòng và sự kiện MICE phân khúc cao cấp</p>
+          <div class="case-metrics">
+            <div class="case-metric">
+              <span class="case-metric-num">+220%</span>
+              <span class="case-metric-label">Lead tăng</span>
+            </div>
+            <div class="case-metric">
+              <span class="case-metric-num">-45%</span>
+              <span class="case-metric-label">CPA tối ưu</span>
+            </div>
+          </div>
+          <button class="case-card-btn">Xem chi tiết →</button>
+        </div>
+        <span style="display:none" class="case-detail">Chiến lược targeting chính xác tệp thượng lưu và corporate, kết hợp Google Search + YouTube + Display Remarketing để tiếp cận đúng người quyết định đặt phòng và tổ chức sự kiện cao cấp tại The Grand Ho Tram.</span>
+      </div>
+
+      <div class="case-card" data-industry="sức khỏe" onclick="openCaseModal(this)">
+        <div class="case-header">
+          <div class="case-client">NURA</div>
+          <span class="case-badge">Sức khỏe</span>
+        </div>
+        <div class="case-body">
+          <p class="case-context">Tầm soát ung thư — cần lead chất lượng, loại bỏ lead rác</p>
+          <div class="case-metrics">
+            <div class="case-metric">
+              <span class="case-metric-num">+20%</span>
+              <span class="case-metric-label">Booking chất lượng</span>
+            </div>
+            <div class="case-metric">
+              <span class="case-metric-num">Tối ưu</span>
+              <span class="case-metric-label">Chi phí/booking</span>
+            </div>
+          </div>
+          <button class="case-card-btn">Xem chi tiết →</button>
+        </div>
+        <span style="display:none" class="case-detail">SEONGON thiết kế chiến lược lead quality-first cho NURA: phân tầng tệp khách hàng mục tiêu, tối ưu creative theo từng nhóm, bổ sung pre-qualification flow để tăng 20% booking chất lượng thực sự.</span>
+      </div>
+
+      <div class="case-card" data-industry="bán lẻ" onclick="openCaseModal(this)">
+        <div class="case-header">
+          <div class="case-client">GIABAOLUXHOME</div>
+          <span class="case-badge">Bán lẻ</span>
+        </div>
+        <div class="case-body">
+          <p class="case-context">Két sắt cao cấp — tiếp cận đúng tệp khách hàng thượng lưu</p>
+          <div class="case-metrics">
+            <div class="case-metric">
+              <span class="case-metric-num">+150%</span>
+              <span class="case-metric-label">Lead tăng</span>
+            </div>
+            <div class="case-metric">
+              <span class="case-metric-num">8.0x</span>
+              <span class="case-metric-label">ROAS đạt được</span>
+            </div>
+          </div>
+          <button class="case-card-btn">Xem chi tiết →</button>
+        </div>
+        <span style="display:none" class="case-detail">Xác định và tiếp cận chính xác tệp khách hàng cao cấp qua Google Search + Shopping + Display Remarketing, tối ưu landing page cho cả phân khúc B2B lẫn B2C cao cấp — đạt ROAS 8.0 với lead tăng 150%.</span>
+      </div>
+
+    </div>
+
+    <div class="cases-cta reveal">
+      <p>Tài khoản quảng cáo của bạn đang hiệu quả chưa?</p>
+      <button class="btn-blue" onclick="scrollToId('healthcheck')">🔍 Kiểm tra miễn phí ngay →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 6: KIỂM TRA SỨC KHỎE
+═══════════════════════════════════════ -->
+<section id="healthcheck">
+  <div class="container hc-inner">
+    <div class="hc-header reveal">
+      <div class="section-tag">Miễn phí 100%</div>
+      <h2 class="section-title">Kiểm tra sức khỏe tài khoản<br>quảng cáo MIỄN PHÍ</h2>
+      <p class="section-sub">Chuyên gia SEONGON phân tích chi tiết và phản hồi trong 24 giờ làm việc</p>
+    </div>
+
+    <div class="hc-benefits reveal">
+      <div class="hc-badge">✅ Miễn phí 100%</div>
+      <div class="hc-badge">⚡ Phản hồi trong 24h</div>
+      <div class="hc-badge">🎯 Chuyên gia 13+ năm kinh nghiệm</div>
+      <div class="hc-badge">📊 Báo cáo phân tích chi tiết</div>
+    </div>
+
+    <div class="hc-layout reveal">
+      <!-- LEFT: Cam kết -->
+      <div class="hc-left">
+        <div class="hc-promise-title">Bạn sẽ nhận được gì?</div>
+        <div class="hc-promise-list">
+          <div class="hc-promise-item">
+            <div class="hc-promise-check">✓</div>
+            <div class="hc-promise-text">
+              <strong>Phân tích cấu trúc tài khoản</strong>
+              Đánh giá toàn diện cấu trúc campaign, ad group, từ khóa và bidding strategy
+            </div>
+          </div>
+          <div class="hc-promise-item">
+            <div class="hc-promise-check">✓</div>
+            <div class="hc-promise-text">
+              <strong>Đánh giá hiệu quả hiện tại</strong>
+              So sánh CPL/CPA, CTR, Quality Score với benchmark ngành
+            </div>
+          </div>
+          <div class="hc-promise-item">
+            <div class="hc-promise-check">✓</div>
+            <div class="hc-promise-text">
+              <strong>Kiểm tra tracking &amp; đo lường</strong>
+              Rà soát pixel, conversion tracking, GA4 và data attribution
+            </div>
+          </div>
+          <div class="hc-promise-item">
+            <div class="hc-promise-check">✓</div>
+            <div class="hc-promise-text">
+              <strong>Đề xuất cải thiện cụ thể</strong>
+              Danh sách action items ưu tiên để cải thiện hiệu quả ngay
+            </div>
           </div>
         </div>
+        <div class="hc-divider"></div>
+        <div class="hc-note">Dịch vụ kiểm tra hoàn toàn miễn phí, không có bất kỳ cam kết hay ràng buộc nào. SEONGON chỉ thành công khi bạn thành công.</div>
       </div>
 
-      <div class="service-types">
-        <div class="service-type perf">
-          <span class="service-type-label">Performance Ads</span>
-          <h5>Đơn hàng, ROAS trên TikTok Shop</h5>
-          <p>Kênh sử dụng: TikTok Conversion, TikTok Shop Ads, Spark Ads.</p>
-          <ul>
-            <li>Vận hành shop, video bán hàng, KOC/KOL booking</li>
-            <li>Test sản phẩm & creative → mở rộng AOV → scale Reach/View</li>
-            <li>Real-time dashboard qua Looker Studio, họp tuần</li>
-          </ul>
+      <!-- RIGHT: Form -->
+      <div class="hc-form-wrap">
+        <div class="hc-form-header">
+          <h3>🔍 Đăng ký kiểm tra ngay</h3>
+          <p>Điền thông tin bên dưới — chuyên gia sẽ liên hệ trong 24h</p>
         </div>
-        <div class="service-type brand">
-          <span class="service-type-label">Branding Ads</span>
-          <h5>Phủ rộng độ ghi nhớ, video views</h5>
-          <p>Kênh sử dụng: TopView, Brand Takeover, In-Feed Branding.</p>
-          <ul>
-            <li>Sản xuất video viral chuẩn trend Gen Z</li>
-            <li>Spark Ads boost video organic của creator</li>
-            <li>Phối hợp với YouTube để cộng hưởng độ phủ video</li>
-          </ul>
-        </div>
-      </div>
+        <div class="hc-form-body">
+          <form id="hcForm" onsubmit="submitHealthCheck(event)" novalidate>
+            <div class="form-grid">
 
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feat-icon">🎬</div>
-          <h4>Sản xuất video viral</h4>
-          <p>Đội ngũ creator hiểu trend, format, insight Gen Z.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">⚡</div>
-          <h4>Spark Ads & UGC</h4>
-          <p>Boost video organic, kết hợp UGC từ creator để tăng trust.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">🤝</div>
-          <h4>Mạng lưới KOC/KOL</h4>
-          <p>Booking nhanh, kiểm soát chất lượng, đa ngành nghề.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">🛒</div>
-          <h4>TikTok Shop Operation</h4>
-          <p>Vận hành shop, livestream bán hàng trực tiếp trên nền tảng.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">📊</div>
-          <h4>Looker Studio Real-time</h4>
-          <p>Dashboard live, họp tuần điều chỉnh chiến dịch theo dữ liệu.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">🎯</div>
-          <h4>Smart+ Campaigns</h4>
-          <p>Tận dụng AI TikTok để tối ưu, vẫn được kiểm soát bởi expert.</p>
+              <div class="form-row">
+                <div class="form-group" id="fg-name">
+                  <label class="form-label" for="inp-name">Họ và tên <span class="req">*</span></label>
+                  <input type="text" class="form-input" id="inp-name" placeholder="Nguyễn Văn A" autocomplete="name">
+                  <span class="form-error">Vui lòng nhập họ và tên (ít nhất 2 ký tự)</span>
+                </div>
+                <div class="form-group" id="fg-phone">
+                  <label class="form-label" for="inp-phone">Số điện thoại <span class="req">*</span></label>
+                  <input type="tel" class="form-input" id="inp-phone" placeholder="0901 234 567" autocomplete="tel">
+                  <span class="form-error">Vui lòng nhập số điện thoại hợp lệ</span>
+                </div>
+              </div>
+
+              <div class="form-group" id="fg-channel">
+                <label class="form-label">Kênh cần kiểm tra <span class="req">*</span></label>
+                <div class="checkbox-group">
+                  <label class="checkbox-item">
+                    <input type="checkbox" value="google">
+                    <span class="checkbox-box">🔍 Google Ads</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" value="facebook">
+                    <span class="checkbox-box">📘 Facebook Ads</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" value="tiktok">
+                    <span class="checkbox-box">🎵 TikTok Ads</span>
+                  </label>
+                </div>
+                <span class="form-error">Vui lòng chọn ít nhất một kênh</span>
+              </div>
+
+              <div class="form-group" id="fg-link">
+                <label class="form-label" for="inp-link">Link Website / Fanpage / Channel <span class="req">*</span></label>
+                <input type="url" class="form-input" id="inp-link" placeholder="https://website-cua-ban.com" autocomplete="url">
+                <span class="form-error">Vui lòng nhập đường dẫn hợp lệ (https://...)</span>
+              </div>
+
+              <div class="form-group" id="fg-cid">
+                <label class="form-label" for="inp-cid">CID / ID tài khoản quảng cáo <span class="req">*</span></label>
+                <input type="text" class="form-input" id="inp-cid" placeholder="VD: 123-456-7890 hoặc act_123456789">
+                <span class="form-error">Vui lòng nhập ID tài khoản quảng cáo</span>
+              </div>
+
+              <button type="submit" class="btn-submit">🚀 Gửi yêu cầu kiểm tra miễn phí</button>
+
+            </div>
+          </form>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== Method - Phương pháp chuẩn chuyên gia ===== -->
-<section class="method" id="method">
+<!-- ═══════════════════════════════════════
+     SECTION 7: SỐ LIỆU & ĐỘI NGŨ
+═══════════════════════════════════════ -->
+<section id="numbers">
   <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Phương pháp SEONGON</span>
-      <h2 class="section-title">Tối đa hóa hiệu suất theo "chuẩn chuyên gia SEONGON"</h2>
-      <p class="section-subtitle"><strong style="color:#FF8C42;">KHÔNG</strong> chạy từng kênh rời rạc. <strong style="color:#FF8C42;">KHÔNG</strong> tối ưu dựa trên cảm tính. SEONGON vận hành Digital Ads theo 4 trụ cột nguyên tắc.</p>
+    <div class="reveal">
+      <div class="section-tag">Thành tựu</div>
+      <h2 class="section-title">Bảo chứng từ 13 năm xây dựng</h2>
     </div>
-    <div class="method-grid">
-      <div class="method-card">
-        <div class="icon">🔗</div>
-        <h4>Phối hợp đa kênh</h4>
-        <p>Để tối ưu toàn hành trình khách hàng — phối hợp giữa Google (kênh thế mạnh), Facebook, TikTok, Zalo và các kênh hỗ trợ khác.</p>
+
+    <div class="numbers-grid">
+      <div class="reveal">
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-box">
+            <span class="stat-num" data-target="5000" data-suffix="+">0</span>
+            <span class="stat-label">Khách hàng</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" data-target="900" data-suffix="+">0</span>
+            <span class="stat-label">Website top 1 Google</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" data-target="98" data-suffix="%">0</span>
+            <span class="stat-label">Dự án vượt cam kết</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" data-target="55" data-suffix="%">0</span>
+            <span class="stat-label">Khách hàng tái ký &gt;2 năm</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" data-target="200" data-suffix="%">0</span>
+            <span class="stat-label">Tăng trưởng KH tiềm năng</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" data-target="24" data-suffix="M+">0</span>
+            <span class="stat-label">Traffic thêm mỗi năm</span>
+          </div>
+        </div>
       </div>
-      <div class="method-card">
-        <div class="icon">⚙️</div>
-        <h4>Set-up chuẩn chuyên gia</h4>
-        <p>Cấu trúc tài khoản, logic campaign, phân nhóm đối tượng, mục tiêu, chuyển đổi, audience, ngân sách, creative & landing page.</p>
-      </div>
-      <div class="method-card">
-        <div class="icon">📏</div>
-        <h4>Đo lường đúng - đủ</h4>
-        <p>Để nhìn đúng hiệu quả thực & tối ưu liên tục dựa trên data-driven. GTM, GA4, Pixel, CAPI, OCT, server-side tracking.</p>
-      </div>
-      <div class="method-card">
-        <div class="icon">🔄</div>
-        <h4>Vận hành đồng bộ</h4>
-        <p>Toàn hệ giải pháp bao gồm media, content, landing page, tracking & reporting kết nối trong cùng logic tăng trưởng.</p>
+
+      <div class="reveal">
+        <div class="team-img">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800" alt="Đội ngũ SEONGON" onerror="this.style.display='none'">
+        </div>
+        <div class="team-list">
+          <div class="team-item">
+            <div class="team-check">✓</div>
+            <span>120+ nhân sự tại Hà Nội &amp; TP.HCM</span>
+          </div>
+          <div class="team-item">
+            <div class="team-check">✓</div>
+            <span>100% có chứng chỉ Google được cấp</span>
+          </div>
+          <div class="team-item">
+            <div class="team-check">✓</div>
+            <span>60+ ngày đào tạo trước khi vào dự án</span>
+          </div>
+          <div class="team-item">
+            <div class="team-check">✓</div>
+            <span>120 buổi đào tạo nội bộ mỗi năm</span>
+          </div>
+          <div class="team-item">
+            <div class="team-check">✓</div>
+            <span>85% nhân sự gắn bó trên 2 năm</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Impact Levels -->
-    <div class="impact-strip">
-      <div class="impact-title">Impact Levels — Tác động lên kết quả kinh doanh thực</div>
-      <div class="impact-bar">
-        <div class="impact-step">
-          <div class="key">CPC</div>
-          <div class="desc">Tối ưu chi phí mỗi nhấp chuột</div>
-        </div>
-        <div class="impact-step">
-          <div class="key">CPA</div>
-          <div class="desc">Tối ưu chi phí mỗi chuyển đổi</div>
-        </div>
-        <div class="impact-step">
-          <div class="key">ROAS</div>
-          <div class="desc">Tối ưu doanh thu từ quảng cáo</div>
-        </div>
-        <div class="impact-step">
-          <div class="key">Lợi nhuận</div>
-          <div class="desc">Tối ưu lợi nhuận thực nhận</div>
-        </div>
-        <div class="impact-step">
-          <div class="key">Lợi ích dài hạn</div>
-          <div class="desc">Customer Lifetime Value</div>
-        </div>
-      </div>
+    <div class="numbers-cta reveal">
+      <a href="#contact" class="btn-blue">Trở thành dự án tiếp theo của SEONGON →</a>
     </div>
   </div>
 </section>
 
-<!-- ===== Team Capability ===== -->
-<section class="team">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Năng lực đội ngũ</span>
-      <h2 class="section-title">Đội ngũ nhân sự chất lượng — Nền tảng tạo dự án vượt trội</h2>
+<!-- ═══════════════════════════════════════
+     SECTION 8: CTA CUỐI + LIÊN HỆ
+═══════════════════════════════════════ -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-tag" style="background:rgba(255,255,255,0.15);color:white">Sẵn sàng tăng trưởng</div>
+    <h2 class="contact-h2">Sẵn sàng bứt phá doanh thu<br>cùng SEONGON?</h2>
+    <p class="contact-sub">Điền thông tin bên dưới — đội ngũ 120+ chuyên gia sẽ liên hệ tư vấn ngay</p>
+
+    <div class="contact-form-wrap">
+      <!-- LEFT: Thông tin liên hệ -->
+      <div class="contact-info-card">
+        <div class="contact-info-card-title">Thông tin liên hệ</div>
+        <div class="contact-detail-list">
+          <div class="contact-detail-item">
+            <div class="contact-detail-icon">📞</div>
+            <div>
+              <div class="contact-detail-label">Hotline tư vấn</div>
+              <div class="contact-detail-value">090 1707 090</div>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <div class="contact-detail-icon">✉️</div>
+            <div>
+              <div class="contact-detail-label">Email</div>
+              <div class="contact-detail-value">contact@seongon.com</div>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <div class="contact-detail-icon">📍</div>
+            <div>
+              <div class="contact-detail-label">Hà Nội</div>
+              <div class="contact-detail-value">Tầng 6, 46 Bích Câu, Đống Đa</div>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <div class="contact-detail-icon">📍</div>
+            <div>
+              <div class="contact-detail-label">TP. Hồ Chí Minh</div>
+              <div class="contact-detail-value">126 Nguyễn Thị Minh Khai, Q.3</div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-detail-divider"></div>
+        <div style="margin-top:20px">
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">Dịch vụ tư vấn</div>
+          <div class="contact-quick-badges">
+            <span class="contact-quick-badge">🔍 Google Ads</span>
+            <span class="contact-quick-badge">📘 Facebook Ads</span>
+            <span class="contact-quick-badge">🎵 TikTok Ads</span>
+            <span class="contact-quick-badge">💬 Zalo Ads</span>
+            <span class="contact-quick-badge">🌐 Đa kênh</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Form liên hệ -->
+      <div class="contact-form-card">
+        <div class="contact-form-header">
+          <h3>📞 Đăng ký tư vấn miễn phí</h3>
+          <p>Chuyên gia SEONGON sẽ liên hệ trong vòng 2 giờ làm việc</p>
+        </div>
+        <div class="contact-form-body">
+          <form id="contactForm" onsubmit="submitContact(event)" novalidate>
+            <div class="form-grid">
+
+              <div class="form-row">
+                <div class="form-group" id="cfg-name">
+                  <label class="form-label" for="cf-name">Họ và tên <span class="req">*</span></label>
+                  <input type="text" class="form-input" id="cf-name" placeholder="Nguyễn Văn A" autocomplete="name">
+                  <span class="form-error">Vui lòng nhập họ và tên</span>
+                </div>
+                <div class="form-group" id="cfg-phone">
+                  <label class="form-label" for="cf-phone">Số điện thoại <span class="req">*</span></label>
+                  <input type="tel" class="form-input" id="cf-phone" placeholder="0901 234 567" autocomplete="tel">
+                  <span class="form-error">Vui lòng nhập số điện thoại</span>
+                </div>
+              </div>
+
+              <div class="form-group" id="cfg-email">
+                <label class="form-label" for="cf-email">Email <span class="req">*</span></label>
+                <input type="email" class="form-input" id="cf-email" placeholder="email@congty.com" autocomplete="email">
+                <span class="form-error">Vui lòng nhập email hợp lệ</span>
+              </div>
+
+              <div class="form-group" id="cfg-service">
+                <label class="form-label" for="cf-service">Dịch vụ cần tư vấn <span class="req">*</span></label>
+                <select class="select-input" id="cf-service">
+                  <option value="">-- Chọn dịch vụ --</option>
+                  <option value="Google Ads">🔍 Google Ads</option>
+                  <option value="Facebook Ads">📘 Facebook Ads</option>
+                  <option value="TikTok Ads">🎵 TikTok Ads</option>
+                  <option value="Zalo Ads">💬 Zalo Ads</option>
+                  <option value="Đa kênh">🌐 Đa kênh (Multi-channel)</option>
+                  <option value="Khác">💡 Khác</option>
+                </select>
+                <span class="form-error">Vui lòng chọn dịch vụ cần tư vấn</span>
+              </div>
+
+              <button type="submit" class="btn-submit-contact" id="contactSubmitBtn">
+                📞 Gửi yêu cầu tư vấn
+              </button>
+
+            </div>
+          </form>
+        </div>
+      </div>
     </div>
-    <div class="team-grid">
-      <div class="team-stat">
-        <div class="num">120+</div>
-        <div class="label">Nhân sự tại Hà Nội & TP.HCM</div>
-      </div>
-      <div class="team-stat">
-        <div class="num">100%</div>
-        <div class="label">Tốt nghiệp đại học ngành Kinh tế, Marketing, Truyền thông, Báo chí</div>
-      </div>
-      <div class="team-stat">
-        <div class="num">70%</div>
-        <div class="label">Nhân sự có kinh nghiệm &gt; 2 năm</div>
-      </div>
-      <div class="team-stat">
-        <div class="num">100%</div>
-        <div class="label">Nhân sự Senior có kinh nghiệm &gt; 5 năm</div>
-      </div>
-      <div class="team-stat">
-        <div class="num">85%</div>
-        <div class="label">Nhân sự gắn bó với công ty &gt; 2 năm</div>
-      </div>
-      <div class="team-stat">
-        <div class="num">100%</div>
-        <div class="label">Nhân sự dự án Ads có chứng chỉ Google cấp</div>
-      </div>
-      <div class="team-stat">
-        <div class="num">60+ ngày</div>
-        <div class="label">Đào tạo chuyên môn trước khi vào dự án</div>
-      </div>
-      <div class="team-stat">
-        <div class="num">120 buổi</div>
-        <div class="label">Đào tạo nội bộ hằng năm</div>
-      </div>
+
+    <div class="contact-divider"></div>
+  </div>
+
+  <div class="contact-footer">
+    <div class="container">
+      <p>© 2026 SEONGON – "Not Agency, We are your inhouse team"</p>
     </div>
   </div>
 </section>
 
-<!-- ===== Credentials ===== -->
-<section class="credentials">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Minh chứng năng lực</span>
-      <h2 class="section-title">Những con số biết nói — Minh chứng cho phát triển bền vững</h2>
-      <p class="section-subtitle">Hơn một thập kỷ vận hành Digital Ads cho doanh nghiệp Việt — được công nhận bởi chính các nền tảng quảng cáo lớn nhất thế giới.</p>
+<!-- ═══════════════════════════════════════
+     MODAL: CASE DETAIL
+═══════════════════════════════════════ -->
+<div class="modal-overlay" id="caseModal" onclick="handleOverlayClick(event,'caseModal')">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('caseModal')">✕</button>
+    <div class="modal-case-header">
+      <div class="modal-case-client" id="modalClient"></div>
+      <div class="modal-case-context" id="modalContext"></div>
     </div>
-
-    <div class="cred-stats">
-      <div class="cred-stat">
-        <div class="num">5.000+</div>
-        <div class="label">Khách hàng, hơn 20 ngành nghề</div>
-      </div>
-      <div class="cred-stat">
-        <div class="num">900+</div>
-        <div class="label">Website doanh nghiệp top 1 Google</div>
-      </div>
-      <div class="cred-stat">
-        <div class="num">12.000+</div>
-        <div class="label">Nội dung chất lượng/năm</div>
-      </div>
-      <div class="cred-stat">
-        <div class="num">24 triệu</div>
-        <div class="label">Traffic chất lượng tăng/năm</div>
-      </div>
-      <div class="cred-stat">
-        <div class="num">98%</div>
-        <div class="label">Dự án vượt cam kết</div>
-      </div>
-      <div class="cred-stat">
-        <div class="num">80%</div>
-        <div class="label">Khách hàng xuất hiện trên AIO</div>
-      </div>
-      <div class="cred-stat">
-        <div class="num">55%</div>
-        <div class="label">Khách hàng tái ký &gt; 2 năm</div>
-      </div>
-      <div class="cred-stat">
-        <div class="num">200%</div>
-        <div class="label">Tăng trưởng KH tiềm năng</div>
-      </div>
-      <div class="cred-stat">
-        <div class="num">+10 triệu</div>
-        <div class="label">Lượt tiếp cận qua AIO</div>
-      </div>
-      <div class="cred-stat">
-        <div class="num">50+</div>
-        <div class="label">DN lớn (&gt; 5.000 tỷ) & 100+ VNR500</div>
-      </div>
-    </div>
-
-    <!-- Awards -->
-    <div class="cred-row-title">Đối tác cao cấp & Giải thưởng danh giá</div>
-    <div class="awards-grid">
-      <div class="award-card">
-        <div class="icon">🏆</div>
-        <h4>Google Premier Partner</h4>
-        <p>Đối tác chính thức của Google</p>
-      </div>
-      <div class="award-card">
-        <div class="icon">🥇</div>
-        <h4>Meta Business Partner</h4>
-        <p>Đối tác chính thức Meta</p>
-      </div>
-      <div class="award-card">
-        <div class="icon">🎯</div>
-        <h4>TikTok Marketing Partner</h4>
-        <p>Đối tác hợp tác chiến lược</p>
-      </div>
-      <div class="award-card">
-        <div class="icon">⭐</div>
-        <h4>Google Agency Excellence</h4>
-        <p>Awards Southeast Asia</p>
-      </div>
-      <div class="award-card">
-        <div class="icon">🎖️</div>
-        <h4>MMA Smarties</h4>
-        <p>Shortlist</p>
-      </div>
-    </div>
-
-    <!-- Industries -->
-    <div class="cred-row-title">Đa dạng ngành nghề triển khai</div>
-    <div class="industries-grid">
-      <div class="industry">💰 Tài chính, Ngân hàng, Vàng</div>
-      <div class="industry">📱 Viễn thông, Công nghệ</div>
-      <div class="industry">🏗️ Vật liệu xây dựng, Nội thất</div>
-      <div class="industry">🎓 Giáo dục, Việc làm</div>
-      <div class="industry">🛍️ Bán lẻ</div>
-      <div class="industry">✈️ Du lịch, Hàng không</div>
-      <div class="industry">🏠 Gia dụng & Xe điện</div>
-      <div class="industry">🏥 Chăm sóc sức khỏe</div>
-      <div class="industry">💼 Dịch vụ & các ngành khác</div>
-    </div>
-
-    <!-- Brand logos -->
-    <div class="cred-row-title">Một số khách hàng tiêu biểu</div>
-    <div class="brand-logos">
-      <div class="brand-logo">Lotte Finance</div>
-      <div class="brand-logo">Sun World</div>
-      <div class="brand-logo">Traphaco</div>
-      <div class="brand-logo">Sim Thăng Long</div>
-      <div class="brand-logo">TMU</div>
-      <div class="brand-logo">Vitto</div>
-      <div class="brand-logo">The Grand Ho Tram</div>
-      <div class="brand-logo">+ 4.992 thương hiệu</div>
+    <div class="modal-metrics" id="modalMetrics"></div>
+    <p style="font-size:15px;color:var(--text-gray);line-height:1.75" id="modalDetail"></p>
+    <div style="margin-top:24px;text-align:center">
+      <button class="btn-blue" onclick="closeModal('caseModal');scrollToId('contact')">Tư vấn chiến lược tương tự →</button>
     </div>
   </div>
-</section>
-
-<!-- ===== Case Studies ===== -->
-<section class="cases" id="cases">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Case studies tiêu biểu</span>
-      <h2 class="section-title">Kết quả thực tế từ chiến dịch SEONGON</h2>
-      <p class="section-subtitle">Một số dự án minh chứng cho năng lực vận hành đa kênh, đa ngành — không có công thức chung, mỗi case là một giải pháp may đo.</p>
-    </div>
-
-    <div class="case-grid">
-      <!-- Lotte Finance -->
-      <div class="case-card">
-        <div class="case-banner google">LOTTE FINANCE</div>
-        <div class="case-body">
-          <div class="case-industry">Tài chính tiêu dùng</div>
-          <h5 class="case-title">Scale lead toàn quốc với chi phí tối ưu</h5>
-          <p class="case-context">Cạnh tranh cao với Home Credit, FE Credit, HD Saison, VPBank — kết hợp CVS + Lead Form + tối ưu theo qualified lead, customer, disbursement.</p>
-          <div class="case-results">
-            <div class="case-result"><div class="num">+178%</div><div class="label">Lead vượt kế hoạch (GĐ1)</div></div>
-            <div class="case-result"><div class="num">-30.6%</div><div class="label">CPQL thấp hơn plan</div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sim Thăng Long -->
-      <div class="case-card">
-        <div class="case-banner google">SIM THĂNG LONG</div>
-        <div class="case-body">
-          <div class="case-industry">Bán lẻ Sim số</div>
-          <h5 class="case-title">+915% lead, brand search ×3.8</h5>
-          <p class="case-context">Tiên phong thử nghiệm Smart GDN, Smart Shopping, Performance Max, Demand Gen, Smart Bidding — tối ưu Google Ads làm trục chính.</p>
-          <div class="case-results">
-            <div class="case-result"><div class="num">+915%</div><div class="label">Lead tăng</div></div>
-            <div class="case-result"><div class="num">9.5K → 36.2K</div><div class="label">Search/tháng</div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TMU -->
-      <div class="case-card">
-        <div class="case-banner multi">TMU - ĐH THƯƠNG MẠI</div>
-        <div class="case-body">
-          <div class="case-industry">Giáo dục</div>
-          <h5 class="case-title">Đa kênh tuyển sinh: Facebook → TikTok → Google</h5>
-          <p class="case-context">Mở tệp tiếp cận bao gồm phụ huynh thay vì chỉ học sinh 17-18 tuổi. Gắn UTM, GA4 đo lường và tối ưu chiến dịch tuyển sinh.</p>
-          <div class="case-results">
-            <div class="case-result"><div class="num">+122%</div><div class="label">Hồ sơ đăng ký</div></div>
-            <div class="case-result"><div class="num">-20%</div><div class="label">Chi phí quảng cáo</div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Vitto -->
-      <div class="case-card">
-        <div class="case-banner facebook">VITTO</div>
-        <div class="case-body">
-          <div class="case-industry">Vật liệu xây dựng</div>
-          <h5 class="case-title">Tận dụng Machine Learning Meta để bứt phá tương tác</h5>
-          <p class="case-context">Kết hợp Post Engagement + Traffic Drive tạo hiệu ứng đám đông, giảm CPC và lọc tệp đối tượng chất lượng về website.</p>
-          <div class="case-results">
-            <div class="case-result"><div class="num">+300%</div><div class="label">Tương tác & Video views</div></div>
-            <div class="case-result"><div class="num">+25%</div><div class="label">Time onsite</div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Na An Food -->
-      <div class="case-card">
-        <div class="case-banner tiktok">NA AN FOOD</div>
-        <div class="case-body">
-          <div class="case-industry">F&amp;B - TikTok Shop</div>
-          <h5 class="case-title">ROAS 495% — Scale ngân sách 250%</h5>
-          <p class="case-context">Brand mới, chưa từng bán online. Plan 3 tháng: chiến lược sản phẩm + nội dung + vận hành shop. 3 giai đoạn: test → mở rộng KOC → scale Reach.</p>
-          <div class="case-results">
-            <div class="case-result"><div class="num">+9.900%</div><div class="label">Tăng trưởng đơn hàng</div></div>
-            <div class="case-result"><div class="num">495%</div><div class="label">ROAS</div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- The Grand Ho Tram -->
-      <div class="case-card">
-        <div class="case-banner google">THE GRAND HO TRAM</div>
-        <div class="case-body">
-          <div class="case-industry">Du lịch nghỉ dưỡng cao cấp</div>
-          <h5 class="case-title">Push lead Room & MICE bằng First-party Data</h5>
-          <p class="case-context">Predictive Audience Targeting nhóm khách hàng "High-end" + DCO & Smart Bidding + Enhanced Conversions. Giữ vững hình ảnh đẳng cấp Integrated Resort.</p>
-          <div class="case-results">
-            <div class="case-result"><div class="num">+220%</div><div class="label">Lead Room & MICE</div></div>
-            <div class="case-result"><div class="num">-45%</div><div class="label">CPA</div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- NURA -->
-      <div class="case-card">
-        <div class="case-banner google">NURA</div>
-        <div class="case-body">
-          <div class="case-industry">Tầm soát ung thư</div>
-          <h5 class="case-title">Google Search theo intent — booking chất lượng</h5>
-          <p class="case-context">Tách 3 nhóm: high-intent đặt lịch, theo cơ quan (vú/phổi/tiêu hoá), theo khu vực. Negative keyword + form lọc nhu cầu để loại lead rác.</p>
-          <div class="case-results">
-            <div class="case-result"><div class="num">+20%</div><div class="label">Booking đặt lịch</div></div>
-            <div class="case-result"><div class="num">-CPC</div><div class="label">Duy trì tối ưu</div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Gia Bao Luxhome -->
-      <div class="case-card">
-        <div class="case-banner google">GIA BẢO LUXHOME</div>
-        <div class="case-body">
-          <div class="case-industry">Két sắt cao cấp</div>
-          <h5 class="case-title">ROAS 8.0 — 1 đồng quảng cáo thu 8 đồng doanh thu</h5>
-          <p class="case-context">Khớp GCLID với lead thực để nuôi máy học. Smart Bidding tCPA/tROAS. Đào sâu negative keyword, tập trung high-end branded.</p>
-          <div class="case-results">
-            <div class="case-result"><div class="num">+150%</div><div class="label">Lead Volume</div></div>
-            <div class="case-result"><div class="num">8.0x</div><div class="label">ROAS</div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Ramond Urbaniz -->
-      <div class="case-card">
-        <div class="case-banner multi">RAMOND URBANIZ</div>
-        <div class="case-body">
-          <div class="case-industry">Bất động sản Hải Phòng</div>
-          <h5 class="case-title">Đa kênh - đa điểm chạm: TikTok 68.9% video views</h5>
-          <p class="case-context">TikTok kênh phủ chủ lực cho nhận diện. GDN 79.2% traffic về web. Google Search đạt 73% KPI từ nhóm chủ động tìm hiểu. Facebook bổ trợ.</p>
-          <div class="case-results">
-            <div class="case-result"><div class="num">33.1%</div><div class="label">Video views/Reach</div></div>
-            <div class="case-result"><div class="num">73%</div><div class="label">Google Search KPI</div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sun World -->
-      <div class="case-card">
-        <div class="case-banner multi">SUN WORLD</div>
-        <div class="case-body">
-          <div class="case-industry">Du lịch & Giải trí</div>
-          <h5 class="case-title">45+ chiến dịch event online — 4 năm đối tác chiến lược</h5>
-          <p class="case-context">Branding Ads always-on + campaign-based theo mùa cao điểm. Khuếch đại truyền thông cho 6 công viên trong dịp sự kiện.</p>
-          <div class="case-results">
-            <div class="case-result"><div class="num">45+</div><div class="label">Chiến dịch event</div></div>
-            <div class="case-result"><div class="num">6 công viên</div><div class="label">Khuếch đại mùa cao điểm</div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Traphaco -->
-      <div class="case-card">
-        <div class="case-banner multi">TRAPHACO</div>
-        <div class="case-body">
-          <div class="case-industry">Dược phẩm</div>
-          <h5 class="case-title">Chuyển dịch offline → online — Google × Shopee</h5>
-          <p class="case-context">Kết hợp media ads với hot page, KOL/KOC, video. Phối hợp Google × Shopee tăng hiện diện và thúc đẩy quan tâm theo từng giai đoạn.</p>
-          <div class="case-results">
-            <div class="case-result"><div class="num">×1.5</div><div class="label">Độ phủ tăng</div></div>
-            <div class="case-result"><div class="num">+50%</div><div class="label">Tần suất tiếp cận</div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Brand Trust -->
-      <div class="case-card">
-        <div class="case-banner multi">+ 4.992 BRANDS</div>
-        <div class="case-body">
-          <div class="case-industry">5.000+ doanh nghiệp</div>
-          <h5 class="case-title">SEONGON đã đồng hành cùng 5.000+ thương hiệu</h5>
-          <p class="case-context">50+ doanh nghiệp lớn (&gt; 5.000 tỷ) và hơn 100 DN trong VNR500. Đa dạng ngành nghề: tài chính, du lịch, F&amp;B, BĐS, giáo dục, dược phẩm, gia dụng, sức khỏe...</p>
-          <div class="case-results">
-            <div class="case-result"><div class="num">100+</div><div class="label">DN VNR500</div></div>
-            <div class="case-result"><div class="num">20+</div><div class="label">Ngành nghề</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Testimonials ===== -->
-<section class="testimonials">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Khách hàng nói gì</span>
-      <h2 class="section-title">Cảm nhận từ những người đồng hành cùng SEONGON</h2>
-    </div>
-    <div class="testi-grid">
-      <div class="testi-card">
-        <p class="testi-text">SEONGON là đơn vị cung cấp dịch vụ với năng lực vượt trội. Mỗi chiến dịch thực hiện cùng SEONGON đều nhận được sự hỗ trợ nhiệt tình, năng động từ đội ngũ. Đặc biệt, SEONGON luôn đồng hành cùng đơn vị, giải đáp và tư vấn những phương án triển khai tối ưu nhất, mang lại lợi ích thiết thực cho doanh nghiệp.</p>
-        <div class="testi-author">
-          <div class="testi-avatar">L</div>
-          <div>
-            <div class="testi-name">Lotte Finance</div>
-            <div class="testi-role">Tài chính tiêu dùng</div>
-          </div>
-        </div>
-      </div>
-      <div class="testi-card">
-        <p class="testi-text">SEONGON là đơn vị rất chuyên nghiệp và có kiến thức về kênh rất tốt thuộc top đầu các agency. Rất cảm ơn SEONGON team đã thực hiện tốt các chiến dịch và còn có những chia sẻ kiến thức chuyên sâu, hữu ích về quảng cáo và SEO tới đội ngũ của Ngân hàng.</p>
-        <div class="testi-author">
-          <div class="testi-avatar">B</div>
-          <div>
-            <div class="testi-name">Đại diện Ngân hàng</div>
-            <div class="testi-role">Tài chính - Ngân hàng</div>
-          </div>
-        </div>
-      </div>
-      <div class="testi-card">
-        <p class="testi-text">Team SEONGON đã đồng hành cùng Sun World và các đơn vị thành viên trong suốt 4 năm qua với chuyên môn sâu và dịch vụ tốt. Hỗ trợ hết mình cho các chiến dịch truyền thông thương hiệu và dịch vụ của Sun World, đồng thời là cầu nối để Sun World nhận được những tư vấn hiệu quả, hữu ích từ các nền tảng đặc biệt là Google.</p>
-        <div class="testi-author">
-          <div class="testi-avatar">S</div>
-          <div>
-            <div class="testi-name">Sun World</div>
-            <div class="testi-role">Du lịch & Giải trí — 4 năm hợp tác</div>
-          </div>
-        </div>
-      </div>
-      <div class="testi-card">
-        <p class="testi-text">SEONGON có đội ngũ nhân sự trẻ, nhiệt huyết, vững vàng chuyên môn. Quy trình thực hiện dự án chuyên nghiệp, quản trị tốt mục tiêu nên chúng tôi rất yên tâm khi làm việc cùng team SEONGON. Với sự đồng hành của SEONGON, chúng tôi đã chuyển đổi thành công lên website mới tối ưu hơn nhiều về SEO và quảng cáo Google.</p>
-        <div class="testi-author">
-          <div class="testi-avatar">T</div>
-          <div>
-            <div class="testi-name">Đại diện Doanh nghiệp</div>
-            <div class="testi-role">Chuyển đổi số website</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Process (8 bước) ===== -->
-<section class="process">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Quy trình triển khai</span>
-      <h2 class="section-title">8 bước hợp tác bài bản & minh bạch</h2>
-      <p class="section-subtitle">Mỗi dự án đều bắt đầu từ hiểu sâu doanh nghiệp & khách hàng — không có công thức chung cho tất cả.</p>
-    </div>
-    <div class="process-flow">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h4>Nhận brief</h4>
-        <p>Nhận thông tin dự án ban đầu từ khách hàng.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h4>Lên định hướng dự án</h4>
-        <p>Phát triển chiến lược dự án phù hợp.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h4>Báo giá dự án</h4>
-        <p>Cung cấp ước tính chi phí chi tiết, minh bạch.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <h4>Thống nhất phương án</h4>
-        <p>Đồng ý về phương pháp triển khai dự án.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">5</div>
-        <h4>Kickoff dự án</h4>
-        <p>Bắt đầu chính thức triển khai.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">6</div>
-        <h4>Triển khai & Báo cáo</h4>
-        <p>Thực hiện và theo dõi tiến độ liên tục.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">7</div>
-        <h4>Nghiệm thu & Báo cáo</h4>
-        <p>Hoàn thành và đánh giá kết quả dự án.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">8</div>
-        <h4>Tái ký</h4>
-        <p>Gia hạn hợp đồng cho các dự án tiếp theo.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Inhouse Banner ===== -->
-<section class="inhouse">
-  <div class="container">
-    <h2 class="inhouse-quote">"Not Agency, We are <span class="highlight">your inhouse team</span>"</h2>
-    <p class="inhouse-sub">Chúng tôi mang lại cho bạn nhiều giá trị vượt ngoài bản hợp đồng — minh bạch, chủ động và đồng hành.</p>
-    <div class="inhouse-grid">
-      <div class="inhouse-item">
-        <div class="icon">🤝</div>
-        <h5>Think like in-house, act like growth partner</h5>
-      </div>
-      <div class="inhouse-item">
-        <div class="icon">🎯</div>
-        <h5>Bám mục tiêu kinh doanh, không chỉ KPIs quảng cáo</h5>
-      </div>
-      <div class="inhouse-item">
-        <div class="icon">⚡</div>
-        <h5>Đội ngũ hỗ trợ 24/7 với phương châm 3Win — mọi lúc, mọi nơi, mọi phương diện</h5>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Pricing ===== -->
-<section class="pricing">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Phương thức hợp tác</span>
-      <h2 class="section-title">4 hình thức linh hoạt cho mọi quy mô</h2>
-      <p class="section-subtitle">SEONGON như đơn vị "may đo" — đưa ra phương án tư vấn và triển khai phù hợp với mục tiêu và ngân sách của từng doanh nghiệp.</p>
-    </div>
-    <div class="pricing-grid">
-      <div class="price-card">
-        <h4>Thuê Tài Khoản</h4>
-        <p class="price-desc">DN đã có team marketing, cần tài khoản chính chủ Premier Partner</p>
-        <div class="price-amount">3-5%</div>
-        <div class="price-unit">phí trên ngân sách</div>
-        <ul class="price-features">
-          <li>Tài khoản chính chủ Premier Partner</li>
-          <li>Hỗ trợ kỹ thuật cơ bản</li>
-          <li>Tư vấn chính sách nền tảng</li>
-          <li>Hóa đơn VAT đầy đủ</li>
-        </ul>
-        <a href="#contact" class="btn btn-outline" style="justify-content: center;">Nhận báo giá</a>
-      </div>
-      <div class="price-card">
-        <h4>Setup Tài Khoản</h4>
-        <p class="price-desc">Thiết lập chuẩn cho doanh nghiệp tự vận hành về sau</p>
-        <div class="price-amount">5tr</div>
-        <div class="price-unit">VNĐ / chiến dịch</div>
-        <ul class="price-features">
-          <li>Setup tracking conversion chuẩn</li>
-          <li>Cấu trúc campaign tối ưu</li>
-          <li>Hướng dẫn vận hành</li>
-          <li>Bàn giao tài liệu đầy đủ</li>
-        </ul>
-        <a href="#contact" class="btn btn-outline" style="justify-content: center;">Nhận báo giá</a>
-      </div>
-      <div class="price-card featured">
-        <h4>Quản Trị Tài Khoản</h4>
-        <p class="price-desc">Phổ biến nhất — SEONGON vận hành toàn bộ chiến dịch</p>
-        <div class="price-amount">10-20%</div>
-        <div class="price-unit">phí trên ngân sách</div>
-        <ul class="price-features">
-          <li>Account manager riêng</li>
-          <li>Tối ưu hàng ngày bởi chuyên gia</li>
-          <li>Sản xuất creative cơ bản</li>
-          <li>Báo cáo tuần/tháng</li>
-          <li>Hỗ trợ 24/7</li>
-        </ul>
-        <a href="#contact" class="btn btn-primary" style="justify-content: center; background: var(--primary);">Nhận báo giá</a>
-      </div>
-      <div class="price-card">
-        <h4>Cam Kết Trọn Gói</h4>
-        <p class="price-desc">Chia sẻ rủi ro & thành công — phí tính theo KPI đạt được</p>
-        <div class="price-amount">Theo KPI</div>
-        <div class="price-unit">thỏa thuận hợp đồng</div>
-        <ul class="price-features">
-          <li>Cam kết KPI rõ ràng</li>
-          <li>Đội ngũ in-house dedicated</li>
-          <li>Sản xuất creative full-stack</li>
-          <li>Chiến lược đa kênh đồng bộ</li>
-          <li>Dashboard real-time</li>
-        </ul>
-        <a href="#contact" class="btn btn-outline" style="justify-content: center;">Nhận báo giá</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== CTA Form ===== -->
-<section class="cta-section" id="contact">
-  <div class="container">
-    <div class="cta-grid">
-      <div>
-        <span class="section-tag" style="background: rgba(242,101,34,0.2); color: var(--primary);">Tư vấn miễn phí</span>
-        <h2>120+ chuyên gia SEONGON đã sẵn sàng với dự án của bạn</h2>
-        <p class="lead">Đội ngũ chuyên gia sẽ phân tích sản phẩm/dịch vụ và đề xuất chiến lược Digital Ads đa kênh phù hợp nhất — hoàn toàn miễn phí, không ràng buộc.</p>
-        <ul class="cta-features">
-          <li>Đánh giá hiện trạng quảng cáo & cơ hội tăng trưởng</li>
-          <li>Đề xuất phân bổ ngân sách Google/Facebook/TikTok tối ưu</li>
-          <li>Demo chiến dịch mẫu cho ngành hàng của bạn</li>
-          <li>Báo giá chi tiết theo nhu cầu thực tế</li>
-        </ul>
-        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-          <a href="tel:0901707090" class="btn btn-white">📞 090 1707 090</a>
-          <a href="https://zalo.me/0901707090" target="_blank" class="btn btn-outline" style="border-color: white; color: white;">💬 Chat Zalo</a>
-        </div>
-      </div>
-      <form class="contact-form" id="contactForm">
-        <h3>Đăng ký tư vấn miễn phí</h3>
-        <p>Phản hồi trong vòng 30 phút giờ hành chính.</p>
-        <div class="form-group">
-          <label for="name">Họ và tên *</label>
-          <input type="text" id="name" name="name" required placeholder="Nguyễn Văn A">
-        </div>
-        <div class="form-group">
-          <label for="phone">Số điện thoại *</label>
-          <input type="tel" id="phone" name="phone" required placeholder="09xx xxx xxx">
-        </div>
-        <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" placeholder="email@congty.com">
-        </div>
-        <div class="form-group">
-          <label for="service">Dịch vụ quan tâm *</label>
-          <select id="service" name="service" required>
-            <option value="">-- Chọn dịch vụ --</option>
-            <option value="google">Google Ads</option>
-            <option value="facebook">Facebook Ads</option>
-            <option value="tiktok">TikTok Ads</option>
-            <option value="multi">Đa kênh (Google + Facebook + TikTok)</option>
-            <option value="consult">Tư vấn chiến lược tổng thể</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="message">Mô tả nhu cầu</label>
-          <textarea id="message" name="message" placeholder="Ngân sách dự kiến, mục tiêu, sản phẩm/dịch vụ..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary">Gửi đăng ký ›</button>
-        <p class="form-note">🔒 Thông tin của bạn được bảo mật tuyệt đối</p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Footer ===== -->
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-col footer-about">
-        <img src="logo-seongon.png" alt="SEONGON">
-        <p>Google Marketing Agency hàng đầu Việt Nam — thành lập năm 2012. Đối tác chính thức của Google, Meta & TikTok. Hệ giải pháp Digital Ads toàn diện.</p>
-        <div class="social-links">
-          <a href="#" aria-label="Facebook"><svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-          <a href="#" aria-label="YouTube"><svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
-          <a href="#" aria-label="TikTok"><svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.65a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.08z"/></svg></a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h5>Dịch vụ</h5>
-        <ul>
-          <li><a href="#services">Google Ads</a></li>
-          <li><a href="#services">Facebook Ads</a></li>
-          <li><a href="#services">TikTok Ads</a></li>
-          <li><a href="#services">Đa kênh tổng thể</a></li>
-          <li><a href="#services">Performance Ads</a></li>
-          <li><a href="#services">Branding Ads</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Hotline & Email</h5>
-        <ul>
-          <li>📞 <strong style="color:white;">Hotline dịch vụ</strong><br>090 1707 090 (Nhánh 1)</li>
-          <li>📞 <strong style="color:white;">Hotline đào tạo</strong><br>090 1707 090 (Nhánh 2)</li>
-          <li>📧 contact@seongon.com</li>
-          <li>📧 qc@seongon.com</li>
-          <li>🌐 seongon.com</li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Văn phòng</h5>
-        <ul>
-          <li><strong style="color:white;">VP Hà Nội</strong><br>Tầng 6, tòa nhà Lixil, 46 Bích Câu, Hà Nội</li>
-          <li style="margin-top:12px;"><strong style="color:white;">VP TP. Hồ Chí Minh</strong><br>126 Nguyễn Thị Minh Khai, phường Võ Thị Sáu, TP. HCM</li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      © 2026 SEONGON Digital Marketing Agency. All rights reserved. | Google Premier Partner • Meta Business Partner • TikTok Marketing Partner
-    </div>
-  </div>
-</footer>
-
-<!-- Floating CTAs -->
-<div class="floating-cta">
-  <a href="https://zalo.me/0901707090" target="_blank" class="float-btn zalo" aria-label="Chat Zalo">
-    <svg width="24" height="24" fill="white" viewBox="0 0 24 24"><path d="M12 2C6.486 2 2 6.486 2 12c0 1.732.448 3.36 1.234 4.778L2.05 21.95l5.172-1.184A9.94 9.94 0 0 0 12 22c5.514 0 10-4.486 10-10S17.514 2 12 2zm-3.5 13h-2v-7h2v7zm5 0h-1.5l-2-3.5V15h-1.5v-7h1.5l2 3.5V8h1.5v7zm4-5.5h-2.5v1h2v1.5h-2v1.5h2.5V15h-4v-7h4v1.5z"/></svg>
-  </a>
-  <a href="tel:0901707090" class="float-btn phone" aria-label="Gọi điện">
-    <svg width="24" height="24" fill="white" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
-  </a>
 </div>
 
 <script>
-// ===== Tab switching =====
-const tabBtns = document.querySelectorAll('.tab-btn');
-const tabContents = document.querySelectorAll('.tab-content');
-tabBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    const tab = btn.dataset.tab;
-    tabBtns.forEach(b => b.classList.remove('active'));
-    tabContents.forEach(c => c.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelector(`[data-content="${tab}"]`).classList.add('active');
+// ─── HEADER SCROLL ───
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+// ─── SMOOTH SCROLL ───
+function scrollToId(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) { e.preventDefault(); scrollToId(id); }
   });
 });
 
-// ===== Header scroll effect =====
-const header = document.querySelector('header');
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 50) {
-    header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
-  } else {
-    header.style.boxShadow = 'none';
-  }
-});
+// ─── TAB SWITCHING ───
+function switchTab(btn, tabId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + tabId).classList.add('active');
+}
 
-// ===== Form submit =====
-const form = document.getElementById('contactForm');
-form.addEventListener('submit', e => {
+// ─── CASE FILTER ───
+function filterCases(pill, industry) {
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  pill.classList.add('active');
+  document.querySelectorAll('.case-card').forEach(card => {
+    const match = industry === 'all' || card.dataset.industry === industry;
+    card.classList.toggle('hidden', !match);
+  });
+}
+
+// ─── CASE MODAL ───
+function openCaseModal(card) {
+  const client = card.querySelector('.case-client').textContent;
+  const context = card.querySelector('.case-context').textContent;
+  const detail = card.querySelector('.case-detail').textContent;
+  const metrics = card.querySelectorAll('.case-metric');
+
+  document.getElementById('modalClient').textContent = client;
+  document.getElementById('modalContext').textContent = context;
+  document.getElementById('modalDetail').textContent = detail;
+
+  let html = '';
+  metrics.forEach(m => {
+    html += `<div class="modal-metric">
+      <span class="modal-metric-num">${m.querySelector('.case-metric-num').textContent}</span>
+      <span class="modal-metric-label">${m.querySelector('.case-metric-label').textContent}</span>
+    </div>`;
+  });
+  document.getElementById('modalMetrics').innerHTML = html;
+  openModal('caseModal');
+}
+
+// ─── MODAL HELPERS ───
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+function handleOverlayClick(e, id) {
+  if (e.target === e.currentTarget) closeModal(id);
+}
+
+// ══════════════════════════════════════════════════════
+// GOOGLE APPS SCRIPT URL — thay bằng URL sau khi deploy
+// ══════════════════════════════════════════════════════
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyD6dJKuNJHwCrXfIxC3uDpWoBTM1kHGucUdZff2d8enC5y8IaTCsACiGQNGgcd2X0/exec';
+
+// ─── TOAST NOTIFICATION ───
+function showToast(title, sub) {
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `
+    <span class="toast-icon">✅</span>
+    <div>
+      <div class="toast-msg">${title}</div>
+      ${sub ? `<span class="toast-sub">${sub}</span>` : ''}
+    </div>`;
+  document.body.appendChild(toast);
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => toast.classList.add('show'));
+  });
+
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 400);
+  }, 5000);
+}
+
+// ─── SEND TO GOOGLE SHEETS ───
+function sendToSheet(payload) {
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).catch(() => {}); // no-cors → opaque response, ignore errors
+}
+
+// ─── CID MASKING ───
+let _cidRealValue = '';
+const cidInput = document.getElementById('inp-cid');
+
+if (cidInput) {
+  cidInput.addEventListener('input', function () {
+    _cidRealValue = this.value;
+  });
+  cidInput.addEventListener('focus', function () {
+    this.value = _cidRealValue;
+  });
+  cidInput.addEventListener('blur', function () {
+    if (_cidRealValue.length > 4) {
+      this.value = '*'.repeat(_cidRealValue.length - 4) + _cidRealValue.slice(-4);
+    }
+  });
+}
+
+// ─── FORM: HEALTH CHECK ───
+function submitHealthCheck(e) {
   e.preventDefault();
-  const data = Object.fromEntries(new FormData(form));
-  if (!data.name || !data.phone || !data.service) {
-    alert('Vui lòng điền đầy đủ các trường bắt buộc (*)');
-    return;
+  let valid = true;
+
+  function validate(groupId, inputEl, condition) {
+    const g = document.getElementById(groupId);
+    const ok = condition();
+    g.classList.toggle('has-error', !ok);
+    if (inputEl) inputEl.classList.toggle('error', !ok);
+    if (!ok) valid = false;
   }
-  if (!/^(0|\+84)[0-9]{9,10}$/.test(data.phone.replace(/\s/g, ''))) {
-    alert('Số điện thoại không hợp lệ. Vui lòng kiểm tra lại.');
-    return;
+
+  const name  = document.getElementById('inp-name');
+  const phone = document.getElementById('inp-phone');
+  const link  = document.getElementById('inp-link');
+  const cid   = document.getElementById('inp-cid');
+  const channels = [...document.querySelectorAll('#hcForm input[type="checkbox"]:checked')]
+                    .map(cb => cb.value);
+
+  validate('fg-name',    name,  () => name.value.trim().length >= 2);
+  validate('fg-phone',   phone, () => /^[\d\s\+\-\(\)]{9,15}$/.test(phone.value.trim()));
+  validate('fg-channel', null,  () => channels.length > 0);
+  validate('fg-link',    link,  () => /^https?:\/\/.+\..+/.test(link.value.trim()));
+  validate('fg-cid',     cid,   () => _cidRealValue.trim().length >= 3);
+
+  if (!valid) return;
+
+  const submitBtn = e.target.querySelector('[type="submit"]');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Đang gửi...';
+
+  sendToSheet({
+    formType : 'healthcheck',
+    name     : name.value.trim(),
+    phone    : phone.value.trim(),
+    channels : channels.join(', '),
+    link     : link.value.trim(),
+    cid      : _cidRealValue.trim()   // gửi CID đầy đủ lên Sheet
+  });
+
+  document.getElementById('hcForm').reset();
+  _cidRealValue = '';
+  submitBtn.disabled = false;
+  submitBtn.innerHTML = '🚀 Gửi yêu cầu kiểm tra miễn phí';
+
+  showToast(
+    'Hoàn tất yêu cầu kiểm tra tài khoản!',
+    'Hãy chờ liên hệ từ SEONGON trong vòng 24 giờ làm việc.'
+  );
+}
+
+// ─── FORM: LIÊN HỆ ───
+function submitContact(e) {
+  e.preventDefault();
+  let valid = true;
+
+  function cv(groupId, inputEl, condition) {
+    const g = document.getElementById(groupId);
+    const ok = condition();
+    g.classList.toggle('has-error', !ok);
+    if (inputEl) inputEl.classList.toggle('error', !ok);
+    if (!ok) valid = false;
   }
-  console.log('Form submitted:', data);
-  alert('✓ Đăng ký thành công!\nSEONGON sẽ liên hệ trong 30 phút giờ hành chính.');
-  form.reset();
+
+  const name    = document.getElementById('cf-name');
+  const phone   = document.getElementById('cf-phone');
+  const email   = document.getElementById('cf-email');
+  const service = document.getElementById('cf-service');
+
+  cv('cfg-name',    name,    () => name.value.trim().length >= 2);
+  cv('cfg-phone',   phone,   () => /^[\d\s\+\-\(\)]{9,15}$/.test(phone.value.trim()));
+  cv('cfg-email',   email,   () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
+  cv('cfg-service', service, () => service.value !== '');
+
+  if (!valid) return;
+
+  const submitBtn = document.getElementById('contactSubmitBtn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Đang gửi...';
+
+  sendToSheet({
+    formType : 'contact',
+    name     : name.value.trim(),
+    phone    : phone.value.trim(),
+    email    : email.value.trim(),
+    service  : service.value
+  });
+
+  document.getElementById('contactForm').reset();
+  submitBtn.disabled = false;
+  submitBtn.innerHTML = '📞 Gửi yêu cầu tư vấn';
+
+  showToast(
+    'Hoàn tất yêu cầu liên hệ!',
+    'Chuyên gia SEONGON sẽ liên hệ với bạn trong thời gian sớm nhất.'
+  );
+}
+
+// Clear errors on interaction
+document.querySelectorAll('.form-input, .select-input').forEach(inp => {
+  inp.addEventListener('input', () => {
+    inp.classList.remove('error');
+    inp.closest('.form-group').classList.remove('has-error');
+  });
+});
+document.querySelectorAll('#hcForm input[type="checkbox"]').forEach(cb => {
+  cb.addEventListener('change', () => {
+    document.getElementById('fg-channel').classList.remove('has-error');
+  });
 });
 
-// ===== Scroll reveal =====
-const observer = new IntersectionObserver(entries => {
+// ─── INTERSECTION OBSERVER: REVEAL ───
+const revealObs = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
+      revealObs.unobserve(entry.target);
     }
   });
 }, { threshold: 0.1 });
-document.querySelectorAll('.feature-card, .trend-card, .pain-group, .method-card, .step, .price-card, .award-card, .case-card, .testi-card, .team-stat').forEach(el => {
-  el.classList.add('reveal');
-  observer.observe(el);
-});
 
-// ===== Smooth scroll offset =====
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      const offset = 80;
-      const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// ─── WHY COLS SLIDE ANIMATION ───
+const whyObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      whyObs.unobserve(entry.target);
     }
   });
+}, { threshold: 0.15 });
+
+const whyColNo = document.getElementById('whyColNo');
+const whyColYes = document.getElementById('whyColYes');
+if (whyColNo) whyObs.observe(whyColNo);
+if (whyColYes) whyObs.observe(whyColYes);
+
+// ─── COUNTER ANIMATION ───
+let countersStarted = false;
+
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target, 10);
+  const suffix = el.dataset.suffix || '';
+  const duration = 1800;
+  const startTime = performance.now();
+
+  function tick(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const value = Math.round(eased * target);
+    el.textContent = value.toLocaleString('vi-VN') + suffix;
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+const statsObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !countersStarted) {
+      countersStarted = true;
+      document.querySelectorAll('.stat-num[data-target]').forEach(el => animateCounter(el));
+      statsObs.disconnect();
+    }
+  });
+}, { threshold: 0.25 });
+
+const statsGrid = document.getElementById('statsGrid');
+if (statsGrid) statsObs.observe(statsGrid);
+
+// ─── ESC KEY CLOSES MODALS ───
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    ['successModal', 'caseModal'].forEach(id => closeModal(id));
+  }
 });
 </script>
 </body>
