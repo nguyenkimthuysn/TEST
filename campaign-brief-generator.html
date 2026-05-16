@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campaign Brief Generator — SEONGON</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:      #1A56FF;
+  --blue-dark: #0A2AE0;
+  --blue-lt:   #00C6FF;
+  --grad:      linear-gradient(135deg, #1A56FF 0%, #00C6FF 100%);
+  --bg:        #F8F9FF;
+  --white:     #ffffff;
+  --text:      #111827;
+  --muted:     #6B7280;
+  --border:    #E5E7EB;
+  --sw:        252px;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ═══════════════ SIDEBAR ═══════════════ */
+.sidebar {
+  width: var(--sw);
+  min-height: 100vh;
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 0; left: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 50;
+  box-shadow: 2px 0 12px rgba(0,0,0,.04);
+}
+
+.sb-head {
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logo-sub {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 3px;
+  font-weight: 500;
+  letter-spacing: .3px;
+}
+
+.sb-nav { padding: 14px 10px; flex: 1; }
+
+.nb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: background .18s, color .18s;
+  margin-bottom: 3px;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+}
+.nb:hover { background: #EEF2FF; color: var(--blue); }
+.nb.active {
+  background: linear-gradient(135deg, rgba(26,86,255,.11) 0%, rgba(0,198,255,.07) 100%);
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.nb-ico { font-size: 17px; line-height: 1; }
+
+.hbadge {
+  margin-left: auto;
+  background: var(--grad);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 99px;
+  display: none;
+}
+
+.sb-foot {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: #9CA3AF;
+}
+
+/* ═══════════════ MAIN ═══════════════ */
+.main {
+  margin-left: var(--sw);
+  flex: 1;
+  padding: 36px 44px;
+  max-width: calc(100vw - var(--sw));
+}
+
+/* screens */
+.sc { display: none; }
+.sc.on { display: block; animation: fadeUp .22s ease-out; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* page header */
+.ph { margin-bottom: 26px; }
+.ph-title { font-size: 22px; font-weight: 800; }
+.ph-sub { font-size: 13.5px; color: var(--muted); margin-top: 5px; }
+
+/* ═══════════════ CARD ═══════════════ */
+.card {
+  background: var(--white);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 6px rgba(0,0,0,.05);
+  overflow: hidden;
+}
+
+.card-body { padding: 32px 36px; }
+
+/* ═══════════════ FORM ═══════════════ */
+.sec-lbl {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.fgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.fg { display: flex; flex-direction: column; gap: 5px; }
+.fg.s2 { grid-column: 1 / -1; }
+
+.fl {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.req { color: #EF4444; }
+
+input[type=text],
+input[type=date],
+select,
+textarea {
+  padding: 9px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--white);
+  outline: none;
+  width: 100%;
+  transition: border-color .18s, box-shadow .18s;
+  -webkit-appearance: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(26,86,255,.1);
+}
+.ferr {
+  border-color: #EF4444 !important;
+  box-shadow: 0 0 0 3px rgba(239,68,68,.1) !important;
+}
+select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236B7280' d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; padding-right: 36px; }
+.etxt { font-size: 11.5px; color: #EF4444; min-height: 16px; display: block; }
+textarea { resize: vertical; min-height: 80px; }
+
+.date-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.date-row input { flex: 1; }
+.dsep { color: var(--muted); font-size: 15px; flex-shrink: 0; }
+
+/* checkboxes */
+.cbg { display: flex; flex-wrap: wrap; gap: 8px; }
+.cbchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--muted);
+  user-select: none;
+  transition: all .18s;
+}
+.cbchip:hover { border-color: var(--blue); color: var(--blue); background: rgba(26,86,255,.04); }
+.cbchip.on { border-color: var(--blue); color: var(--blue); background: rgba(26,86,255,.08); font-weight: 600; }
+.cbchip input { display: none; }
+
+.sgap { margin-top: 28px; }
+
+/* submit */
+.fsub { margin-top: 30px; display: flex; justify-content: center; }
+
+.btn-cta {
+  background: var(--grad);
+  color: #fff;
+  border: none;
+  padding: 14px 52px;
+  border-radius: 12px;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: .3px;
+  box-shadow: 0 4px 20px rgba(26,86,255,.32);
+  transition: transform .2s, box-shadow .2s;
+  font-family: inherit;
+}
+.btn-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(26,86,255,.4); }
+.btn-cta:active { transform: translateY(0); }
+
+/* ═══════════════ BRIEF OUTPUT ═══════════════ */
+.b-head {
+  background: var(--grad);
+  padding: 28px 34px 24px;
+  color: #fff;
+}
+.bh-row1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.bh-agency {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  opacity: .88;
+  text-transform: uppercase;
+}
+.bh-date { font-size: 11.5px; opacity: .8; }
+.bh-type {
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  opacity: .82;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.bh-name {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.3;
+  text-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+
+.btable { width: 100%; border-collapse: collapse; }
+.btable tr:not(:last-child) { border-bottom: 1px solid var(--border); }
+.btable td { padding: 13px 26px; font-size: 13.5px; vertical-align: top; }
+.btable td:first-child {
+  width: 185px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted);
+  background: #FAFBFF;
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.btable td:last-child { color: var(--text); font-weight: 500; line-height: 1.5; }
+
+.badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.bd-blue { background: rgba(26,86,255,.1); color: var(--blue); }
+.bd-teal { background: rgba(0,150,200,.1); color: #0284C7; }
+
+/* brief action buttons */
+.b-acts {
+  padding: 22px 34px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.btn-ol {
+  padding: 9px 20px;
+  border: 2px solid var(--blue);
+  color: var(--blue);
+  background: transparent;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s;
+  font-family: inherit;
+}
+.btn-ol:hover { background: rgba(26,86,255,.07); }
+.btn-ol:disabled { opacity: .45; cursor: default; border-color: var(--muted); color: var(--muted); }
+.btn-ol:disabled:hover { background: transparent; }
+
+.btn-save {
+  background: var(--grad);
+  color: #fff;
+  border: none;
+  padding: 9px 24px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 14px rgba(26,86,255,.28);
+  transition: transform .18s, box-shadow .18s;
+  font-family: inherit;
+}
+.btn-save:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,86,255,.38); }
+
+.back-row { text-align: center; margin-top: 18px; }
+
+/* empty brief placeholder */
+.brief-empty {
+  padding: 56px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+.be-ico { font-size: 50px; opacity: .35; }
+.be-ttl { font-size: 16px; font-weight: 700; color: var(--muted); }
+.be-desc { font-size: 13px; color: #9CA3AF; max-width: 260px; }
+
+/* ═══════════════ HISTORY ═══════════════ */
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.sw { flex: 1; min-width: 200px; position: relative; }
+.sw input { padding-left: 36px; }
+.s-ico { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 15px; pointer-events: none; }
+
+.ftabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.ftab {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all .18s;
+  font-family: inherit;
+}
+.ftab.on { border-color: var(--blue); color: var(--blue); background: rgba(26,86,255,.07); }
+
+.hlist { display: flex; flex-direction: column; gap: 10px; }
+
+.hcard {
+  background: var(--white);
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  padding: 18px 22px;
+  transition: border-color .18s, box-shadow .18s, transform .18s;
+}
+.hcard:hover {
+  border-color: #93B4FF;
+  box-shadow: 0 4px 18px rgba(26,86,255,.1);
+  transform: translateY(-1px);
+}
+
+.hc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  gap: 12px;
+}
+.hc-info {}
+.hc-client { font-size: 15.5px; font-weight: 800; }
+.hc-camp { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+.hc-btns { display: flex; gap: 6px; flex-shrink: 0; }
+
+.bsm {
+  padding: 6px 13px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition: background .18s;
+  white-space: nowrap;
+}
+.bsm-v { background: rgba(26,86,255,.09); color: var(--blue); }
+.bsm-v:hover { background: rgba(26,86,255,.16); }
+.bsm-d { background: rgba(239,68,68,.09); color: #DC2626; }
+.bsm-d:hover { background: rgba(239,68,68,.17); }
+
+.hc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.hc-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+
+/* empty state */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 70px 24px;
+  text-align: center;
+}
+.e-ico { font-size: 56px; margin-bottom: 14px; }
+.e-ttl { font-size: 17px; font-weight: 800; margin-bottom: 7px; }
+.e-desc { font-size: 13.5px; color: var(--muted); max-width: 290px; line-height: 1.6; }
+
+/* ═══════════════ TOAST ═══════════════ */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #1F2937;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 28px rgba(0,0,0,.22);
+  z-index: 999;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: all .3s cubic-bezier(.34,1.56,.64,1);
+  pointer-events: none;
+  max-width: 320px;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast.ok   { background: linear-gradient(135deg,#059669,#10B981); }
+.toast.warn { background: linear-gradient(135deg,#B45309,#F59E0B); }
+.toast.info { background: linear-gradient(135deg,#1A56FF,#00C6FF); }
+
+/* ═══════════════ PRINT ═══════════════ */
+@media print {
+  .sidebar, .b-acts, .ph, .back-row { display: none !important; }
+  .main { margin-left: 0 !important; padding: 0 !important; max-width: 100% !important; }
+  .card { border: none !important; box-shadow: none !important; border-radius: 0 !important; }
+  .b-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .btable td:first-child { background: #EEF2FF !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bd-blue { background: rgba(26,86,255,.12) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bd-teal { background: rgba(0,150,200,.12) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+
+<!-- ████ SIDEBAR ████ -->
+<aside class="sidebar">
+  <div class="sb-head">
+    <div class="logo">SEONGON</div>
+    <div class="logo-sub">Campaign Brief Generator</div>
+  </div>
+  <nav class="sb-nav">
+    <button class="nb active" id="nb-create" onclick="nav('create')">
+      <span class="nb-ico">📝</span> Tạo Brief mới
+    </button>
+    <button class="nb" id="nb-view" onclick="nav('view')">
+      <span class="nb-ico">👁</span> Xem Brief vừa tạo
+    </button>
+    <button class="nb" id="nb-history" onclick="nav('history')">
+      <span class="nb-ico">📋</span> Lịch sử Brief
+      <span class="hbadge" id="hbadge"></span>
+    </button>
+  </nav>
+  <div class="sb-foot">© 2025 SEONGON Agency</div>
+</aside>
+
+<!-- ████ MAIN ████ -->
+<main class="main">
+
+  <!-- ── Screen 1: Tạo Brief ── -->
+  <div class="sc on" id="s-create">
+    <div class="ph">
+      <div class="ph-title">📝 Tạo Brief mới</div>
+      <div class="ph-sub">Điền thông tin bên dưới để tạo campaign brief chuyên nghiệp</div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+
+        <div class="sec-lbl">🏷 Thông tin cơ bản</div>
+        <div class="fgrid">
+          <div class="fg">
+            <label class="fl">Tên khách hàng <span class="req">*</span></label>
+            <input type="text" id="f-client" placeholder="Ví dụ: Samsung Việt Nam">
+            <span class="etxt" id="e-client"></span>
+          </div>
+          <div class="fg">
+            <label class="fl">Tên campaign <span class="req">*</span></label>
+            <input type="text" id="f-campaign" placeholder="Ví dụ: Mùa Hè Rực Rỡ 2025">
+            <span class="etxt" id="e-campaign"></span>
+          </div>
+          <div class="fg">
+            <label class="fl">Mục tiêu campaign <span class="req">*</span></label>
+            <select id="f-obj">
+              <option value="">— Chọn mục tiêu —</option>
+              <option value="Awareness">🎯 Awareness — Nhận diện thương hiệu</option>
+              <option value="Traffic">🚦 Traffic — Tăng lưu lượng truy cập</option>
+              <option value="Leads">📬 Leads — Thu thập khách hàng tiềm năng</option>
+              <option value="Sales">💰 Sales — Tăng doanh số bán hàng</option>
+            </select>
+            <span class="etxt" id="e-obj"></span>
+          </div>
+          <div class="fg">
+            <label class="fl">Ngân sách tổng</label>
+            <input type="text" id="f-budget" placeholder="Ví dụ: 50.000.000" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="sgap">
+          <div class="sec-lbl">📡 Kênh &amp; Thời gian triển khai</div>
+          <div class="fgrid">
+            <div class="fg s2">
+              <label class="fl">Kênh triển khai</label>
+              <div class="cbg" id="g-channels">
+                <label class="cbchip"><input type="checkbox" value="Facebook Ads"> 📘 Facebook Ads</label>
+                <label class="cbchip"><input type="checkbox" value="Google Ads"> 🔍 Google Ads</label>
+                <label class="cbchip"><input type="checkbox" value="TikTok Ads"> 🎵 TikTok Ads</label>
+                <label class="cbchip"><input type="checkbox" value="Zalo Ads"> 💬 Zalo Ads</label>
+                <label class="cbchip"><input type="checkbox" value="Khác"> 🔗 Khác</label>
+              </div>
+            </div>
+            <div class="fg s2">
+              <label class="fl">Thời gian chạy</label>
+              <div class="date-row">
+                <input type="date" id="f-start">
+                <span class="dsep">→</span>
+                <input type="date" id="f-end">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sgap">
+          <div class="sec-lbl">👥 Đối tượng &amp; Nhóm thực hiện</div>
+          <div class="fgrid">
+            <div class="fg s2">
+              <label class="fl">Target audience</label>
+              <textarea id="f-audience" rows="3" placeholder="Mô tả đối tượng mục tiêu: độ tuổi, giới tính, khu vực, hành vi, sở thích, thiết bị sử dụng..."></textarea>
+            </div>
+            <div class="fg s2">
+              <label class="fl">Giao cho nhóm</label>
+              <div class="cbg" id="g-teams">
+                <label class="cbchip"><input type="checkbox" value="Account"> 📞 Account</label>
+                <label class="cbchip"><input type="checkbox" value="Kỹ thuật"> ⚙️ Kỹ thuật</label>
+                <label class="cbchip"><input type="checkbox" value="Content"> ✍️ Content</label>
+                <label class="cbchip"><input type="checkbox" value="Thiết kế"> 🎨 Thiết kế</label>
+              </div>
+            </div>
+            <div class="fg">
+              <label class="fl">Deadline nội bộ</label>
+              <input type="date" id="f-deadline">
+            </div>
+            <div class="fg s2">
+              <label class="fl">Ghi chú thêm</label>
+              <textarea id="f-notes" rows="3" placeholder="Yêu cầu đặc biệt, tài liệu tham khảo, lưu ý quan trọng cho team..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="fsub">
+          <button class="btn-cta" onclick="doGenerate()">✨ Tạo Brief</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Screen 2: Xem Brief ── -->
+  <div class="sc" id="s-view">
+    <div class="ph">
+      <div class="ph-title">👁 Brief vừa tạo</div>
+      <div class="ph-sub">Xem lại, copy hoặc in brief — sau đó lưu vào lịch sử</div>
+    </div>
+    <div class="card" id="brief-card">
+      <div class="brief-empty">
+        <div class="be-ico">📄</div>
+        <div class="be-ttl">Chưa có brief nào</div>
+        <div class="be-desc">Hãy điền form ở màn hình "Tạo Brief mới" và nhấn ✨ Tạo Brief</div>
+      </div>
+    </div>
+    <div class="back-row">
+      <button class="btn-ol" onclick="nav('create')">← Tạo Brief mới</button>
+    </div>
+  </div>
+
+  <!-- ── Screen 3: Lịch sử ── -->
+  <div class="sc" id="s-history">
+    <div class="ph">
+      <div class="ph-title">📋 Lịch sử Brief</div>
+      <div class="ph-sub">Tất cả campaign brief đã được lưu trong hệ thống</div>
+    </div>
+    <div class="toolbar">
+      <div class="sw">
+        <span class="s-ico">🔍</span>
+        <input type="text" id="q" placeholder="Tìm theo tên khách hàng hoặc campaign..." oninput="renderHistory()">
+      </div>
+      <div class="ftabs">
+        <button class="ftab on" data-f="All"    onclick="setFTab(this)">Tất cả</button>
+        <button class="ftab"    data-f="Account" onclick="setFTab(this)">Account</button>
+        <button class="ftab"    data-f="Kỹ thuật" onclick="setFTab(this)">Kỹ thuật</button>
+        <button class="ftab"    data-f="Content"  onclick="setFTab(this)">Content</button>
+        <button class="ftab"    data-f="Thiết kế" onclick="setFTab(this)">Thiết kế</button>
+      </div>
+    </div>
+    <div id="h-list"></div>
+  </div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════
+let activeBrief = null;
+let activeFilter = 'All';
+let toastTimer  = null;
+
+// ══════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  initChips();
+  initBudget();
+  refreshBadge();
+});
+
+// ══════════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════════
+function nav(id) {
+  if (id === 'view' && !activeBrief) {
+    showToast('ℹ️ Hãy tạo brief trước rồi xem lại!', 'info');
+    return;
+  }
+  ['create','view','history'].forEach(n => {
+    document.getElementById('s-' + n).classList.toggle('on', n === id);
+    document.getElementById('nb-'  + n).classList.toggle('active', n === id);
+  });
+  if (id === 'history') renderHistory();
+}
+
+// ══════════════════════════════════════════════
+//  CHECKBOX CHIPS
+// ══════════════════════════════════════════════
+function initChips() {
+  document.querySelectorAll('.cbchip input[type=checkbox]').forEach(cb => {
+    cb.addEventListener('change', () => cb.closest('.cbchip').classList.toggle('on', cb.checked));
+  });
+}
+
+function getChecked(gid) {
+  return [...document.querySelectorAll('#' + gid + ' input:checked')].map(i => i.value);
+}
+
+// ══════════════════════════════════════════════
+//  BUDGET FORMAT
+// ══════════════════════════════════════════════
+function initBudget() {
+  const el = document.getElementById('f-budget');
+  el.addEventListener('input', () => {
+    const raw = el.value.replace(/\D/g, '');
+    el.value = raw ? numFmt(raw) : '';
+  });
+}
+
+function numFmt(n) {
+  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+// ══════════════════════════════════════════════
+//  DATE FORMAT
+// ══════════════════════════════════════════════
+function dateFmt(s) {
+  if (!s) return '—';
+  const [y, m, d] = s.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+// ══════════════════════════════════════════════
+//  VALIDATION
+// ══════════════════════════════════════════════
+function validate() {
+  const rules = [
+    { id: 'f-client',   eid: 'e-client',  msg: 'Vui lòng nhập tên khách hàng' },
+    { id: 'f-campaign', eid: 'e-campaign', msg: 'Vui lòng nhập tên campaign' },
+    { id: 'f-obj',      eid: 'e-obj',     msg: 'Vui lòng chọn mục tiêu campaign' },
+  ];
+  let pass = true;
+  rules.forEach(r => {
+    const el = document.getElementById(r.id);
+    const ok = el.value.trim() !== '';
+    el.classList.toggle('ferr', !ok);
+    document.getElementById(r.eid).textContent = ok ? '' : r.msg;
+    if (!ok) pass = false;
+  });
+  return pass;
+}
+
+// ══════════════════════════════════════════════
+//  GENERATE BRIEF
+// ══════════════════════════════════════════════
+function doGenerate() {
+  if (!validate()) {
+    showToast('⚠️ Vui lòng điền đầy đủ thông tin bắt buộc', 'warn');
+    return;
+  }
+
+  // Clear previous validation highlights on valid fields
+  ['f-client','f-campaign','f-obj'].forEach(id =>
+    document.getElementById(id).classList.remove('ferr')
+  );
+
+  activeBrief = {
+    id:        Date.now().toString(),
+    createdAt: new Date().toISOString(),
+    client:    document.getElementById('f-client').value.trim(),
+    campaign:  document.getElementById('f-campaign').value.trim(),
+    objective: document.getElementById('f-obj').value,
+    budget:    document.getElementById('f-budget').value,
+    channels:  getChecked('g-channels'),
+    start:     document.getElementById('f-start').value,
+    end:       document.getElementById('f-end').value,
+    audience:  document.getElementById('f-audience').value.trim(),
+    teams:     getChecked('g-teams'),
+    deadline:  document.getElementById('f-deadline').value,
+    notes:     document.getElementById('f-notes').value.trim(),
+  };
+
+  renderBriefCard(activeBrief, false);
+  nav('view');
+  showToast('✅ Brief đã được tạo thành công!', 'ok');
+}
+
+// ══════════════════════════════════════════════
+//  RENDER BRIEF CARD
+// ══════════════════════════════════════════════
+function renderBriefCard(b, isSaved) {
+  const chBadges = b.channels.length
+    ? b.channels.map(c => `<span class="badge bd-blue">${esc(c)}</span>`).join('')
+    : '<span style="color:#9CA3AF">—</span>';
+
+  const tmBadges = b.teams.length
+    ? b.teams.map(t => `<span class="badge bd-teal">${esc(t)}</span>`).join('')
+    : '<span style="color:#9CA3AF">—</span>';
+
+  const budgetDisp = b.budget ? `<strong>${b.budget}</strong> đ` : '—';
+
+  const period = (b.start || b.end)
+    ? `${b.start ? dateFmt(b.start) : '?'} &nbsp;→&nbsp; ${b.end ? dateFmt(b.end) : '?'}`
+    : '—';
+
+  const rows = [
+    ['Tên khách hàng', `<strong>${esc(b.client)}</strong>`],
+    ['Tên campaign',   `<strong>${esc(b.campaign)}</strong>`],
+    ['Mục tiêu',       esc(b.objective)],
+    ['Ngân sách',      budgetDisp],
+    ['Kênh triển khai',`<div class="badge-row">${chBadges}</div>`],
+    ['Thời gian chạy', period],
+    ['Target audience', esc(b.audience) || '<span style="color:#9CA3AF">—</span>'],
+    ['Nhóm thực hiện', `<div class="badge-row">${tmBadges}</div>`],
+    ['Deadline nội bộ', dateFmt(b.deadline)],
+    ['Ghi chú',        b.notes ? esc(b.notes).replace(/\n/g,'<br>') : '<span style="color:#9CA3AF">—</span>'],
+  ].map(([k,v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+
+  const createdDate = new Date(b.createdAt).toLocaleDateString('vi-VN');
+
+  const saveBtn = isSaved
+    ? `<button class="btn-ol" disabled>✓ Đã lưu</button>`
+    : `<button class="btn-save" onclick="doSave()">💾 Lưu vào lịch sử</button>`;
+
+  document.getElementById('brief-card').innerHTML = `
+    <div class="b-head">
+      <div class="bh-row1">
+        <span class="bh-agency">SEONGON</span>
+        <span class="bh-date">Tạo ngày: ${createdDate}</span>
+      </div>
+      <div class="bh-type">Campaign Brief</div>
+      <div class="bh-name">${esc(b.campaign)}</div>
+    </div>
+    <table class="btable">${rows}</table>
+    <div class="b-acts">
+      <button class="btn-ol" onclick="doCopy()">📋 Copy nội dung</button>
+      <button class="btn-ol" onclick="window.print()">🖨 In Brief</button>
+      ${saveBtn}
+    </div>
+  `;
+}
+
+// ══════════════════════════════════════════════
+//  COPY
+// ══════════════════════════════════════════════
+function doCopy() {
+  if (!activeBrief) return;
+  const b = activeBrief;
+  const sep = '══════════════════════════════════════';
+  const lines = [
+    sep,
+    '         SEONGON — CAMPAIGN BRIEF         ',
+    sep,
+    `Tạo ngày       : ${new Date(b.createdAt).toLocaleDateString('vi-VN')}`,
+    '',
+    `Tên khách hàng : ${b.client}`,
+    `Tên campaign   : ${b.campaign}`,
+    `Mục tiêu       : ${b.objective}`,
+    `Ngân sách      : ${b.budget ? b.budget + ' đ' : '—'}`,
+    `Kênh triển khai: ${b.channels.join(', ') || '—'}`,
+    `Thời gian chạy : ${b.start ? dateFmt(b.start) : '—'} → ${b.end ? dateFmt(b.end) : '—'}`,
+    `Target audience: ${b.audience || '—'}`,
+    `Nhóm thực hiện : ${b.teams.join(', ') || '—'}`,
+    `Deadline nội bộ: ${dateFmt(b.deadline)}`,
+    `Ghi chú        : ${b.notes || '—'}`,
+    '',
+    sep,
+    '       SEONGON Digital Marketing Agency       ',
+    sep,
+  ];
+  navigator.clipboard.writeText(lines.join('\n'))
+    .then(()  => showToast('📋 Đã copy nội dung brief ra clipboard!', 'ok'))
+    .catch(()  => showToast('⚠️ Không thể copy, vui lòng thử lại', 'warn'));
+}
+
+// ══════════════════════════════════════════════
+//  SAVE
+// ══════════════════════════════════════════════
+function doSave() {
+  if (!activeBrief) return;
+  const list = loadBriefs();
+  if (list.find(x => x.id === activeBrief.id)) {
+    showToast('ℹ️ Brief này đã được lưu rồi!', 'info');
+    return;
+  }
+  list.unshift(activeBrief);
+  localStorage.setItem('sn_briefs', JSON.stringify(list));
+  refreshBadge();
+  renderBriefCard(activeBrief, true);
+  showToast('💾 Đã lưu vào lịch sử thành công!', 'ok');
+  setTimeout(() => nav('history'), 900);
+}
+
+// ══════════════════════════════════════════════
+//  STORAGE
+// ══════════════════════════════════════════════
+function loadBriefs() {
+  try { return JSON.parse(localStorage.getItem('sn_briefs') || '[]'); }
+  catch { return []; }
+}
+
+function refreshBadge() {
+  const n = loadBriefs().length;
+  const el = document.getElementById('hbadge');
+  if (n > 0) { el.textContent = n; el.style.display = ''; }
+  else        { el.style.display = 'none'; }
+}
+
+// ══════════════════════════════════════════════
+//  HISTORY
+// ══════════════════════════════════════════════
+function setFTab(btn) {
+  activeFilter = btn.dataset.f;
+  document.querySelectorAll('.ftab').forEach(t => t.classList.toggle('on', t === btn));
+  renderHistory();
+}
+
+function renderHistory() {
+  const q = (document.getElementById('q').value || '').toLowerCase().trim();
+  let list = loadBriefs();
+
+  if (q) {
+    list = list.filter(b =>
+      b.client.toLowerCase().includes(q) ||
+      b.campaign.toLowerCase().includes(q)
+    );
+  }
+  if (activeFilter !== 'All') {
+    list = list.filter(b => (b.teams || []).includes(activeFilter));
+  }
+
+  const el = document.getElementById('h-list');
+  if (!list.length) {
+    const filtered = q || activeFilter !== 'All';
+    el.innerHTML = `
+      <div class="empty">
+        <div class="e-ico">${filtered ? '🔎' : '📂'}</div>
+        <div class="e-ttl">${filtered ? 'Không tìm thấy kết quả' : 'Chưa có brief nào được lưu'}</div>
+        <div class="e-desc">${filtered
+          ? 'Thử tìm với từ khóa khác hoặc đặt lại bộ lọc nhóm.'
+          : 'Tạo brief đầu tiên ở màn hình "Tạo Brief mới", sau đó nhấn 💾 Lưu vào lịch sử để xem ở đây.'
+        }</div>
+      </div>`;
+    return;
+  }
+
+  el.innerHTML = `<div class="hlist">${list.map(hCard).join('')}</div>`;
+}
+
+function hCard(b) {
+  const chBadges = (b.channels || []).map(c =>
+    `<span class="badge bd-blue" style="font-size:11px">${esc(c)}</span>`
+  ).join('');
+  const tmBadges = (b.teams || []).map(t =>
+    `<span class="badge bd-teal" style="font-size:11px">${esc(t)}</span>`
+  ).join('');
+  const budget = b.budget ? `${b.budget} đ` : '—';
+  const created = new Date(b.createdAt).toLocaleDateString('vi-VN');
+
+  return `
+  <div class="hcard">
+    <div class="hc-top">
+      <div class="hc-info">
+        <div class="hc-client">${esc(b.client)}</div>
+        <div class="hc-camp">📌 ${esc(b.campaign)}</div>
+      </div>
+      <div class="hc-btns">
+        <button class="bsm bsm-v" onclick="viewFromHistory('${esc(b.id)}')">👁 Xem lại</button>
+        <button class="bsm bsm-d" onclick="doDelete('${esc(b.id)}')">🗑 Xóa</button>
+      </div>
+    </div>
+    <div class="hc-meta">
+      <span>📅 ${created}</span>
+      <span>🎯 ${esc(b.objective)}</span>
+      <span>💰 ${budget}</span>
+    </div>
+    <div class="hc-badges">${chBadges}${tmBadges}</div>
+  </div>`;
+}
+
+function viewFromHistory(id) {
+  const b = loadBriefs().find(x => x.id === id);
+  if (!b) return;
+  activeBrief = b;
+  renderBriefCard(b, true);
+  nav('view');
+}
+
+function doDelete(id) {
+  if (!confirm('Xác nhận xóa brief này?\nHành động này không thể hoàn tác.')) return;
+  const list = loadBriefs().filter(x => x.id !== id);
+  localStorage.setItem('sn_briefs', JSON.stringify(list));
+  if (activeBrief && activeBrief.id === id) activeBrief = null;
+  refreshBadge();
+  renderHistory();
+  showToast('🗑 Đã xóa brief khỏi lịch sử', '');
+}
+
+// ══════════════════════════════════════════════
+//  UTILS
+// ══════════════════════════════════════════════
+function esc(s) {
+  if (s == null) return '';
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+
+function showToast(msg, type) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (type ? ' ' + type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+</script>
+</body>
+</html>

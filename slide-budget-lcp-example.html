@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ví dụ Ngân Sách LCP Framework – Tủ Lạnh Samsung</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #eef0f4; padding: 24px; }
+
+  .slide {
+    width: 1280px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 6px 32px rgba(0,0,0,.12);
+    overflow: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #2c3e70 100%);
+    padding: 28px 44px 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .header-left { flex: 1; }
+  .header h1 { color: #fff; font-size: 26px; font-weight: 700; line-height: 1.3; }
+  .header p  { color: #9bafd0; font-size: 14px; margin-top: 6px; }
+  .header-badge {
+    background: #27ae60;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 18px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* ─── FORMULA BAR ─── */
+  .formula-bar {
+    background: #2c3e50;
+    color: #ecf0f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 12px 0;
+    font-size: 13px;
+  }
+  .formula-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px;
+  }
+  .formula-step .label { color: #95a5a6; font-size: 11px; margin-bottom: 2px; }
+  .formula-step .value { font-weight: 700; font-size: 15px; color: #f39c12; }
+  .formula-arrow { color: #7f8c8d; font-size: 20px; }
+  .formula-step.result .value { color: #2ecc71; font-size: 18px; }
+
+  /* ─── TIER LABEL STRIP ─── */
+  .tier-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tier-strip-item {
+    padding: 10px 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .tier-strip-item.participate { background: #f1948a; }
+  .tier-strip-item.compete     { background: #e74c3c; }
+  .tier-strip-item.lead        { background: #a93226; }
+
+  /* ─── CAMPAIGN COLUMNS ─── */
+  .campaigns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: none;
+  }
+  .camp {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #dee2e6;
+  }
+  .camp:last-child { border-right: none; }
+
+  /* Camp headers */
+  .camp-header {
+    padding: 18px 20px 14px;
+    text-align: center;
+    color: #fff;
+  }
+  .camp-participate .camp-header { background: #f1948a; }
+  .camp-compete     .camp-header { background: #e74c3c; }
+  .camp-lead        .camp-header { background: #a93226; }
+
+  .camp-name     { font-size: 18px; font-weight: 700; }
+  .camp-sub      { font-size: 12px; opacity: .85; margin-top: 4px; }
+  .is-badge {
+    display: inline-block;
+    margin-top: 8px;
+    background: rgba(255,255,255,.25);
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 12px;
+    padding: 3px 14px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* Keywords */
+  .kw-section {
+    padding: 14px 18px 10px;
+    flex: 1;
+  }
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee;
+  }
+  .kw-list { list-style: none; }
+  .kw-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 12.5px;
+    color: #333;
+  }
+  .kw-row:last-child { border-bottom: none; }
+  .kw-name  { flex: 1; color: #222; }
+  .kw-vol   { font-weight: 600; color: #555; min-width: 52px; text-align: right; }
+  .kw-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0 4px;
+    margin-top: 4px;
+    font-weight: 700;
+    font-size: 13px;
+    border-top: 2px solid #ddd;
+    color: #222;
+  }
+
+  /* Budget calc */
+  .budget-section {
+    margin: 0 18px 18px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 14px 14px 12px;
+    border: 1px solid #e9ecef;
+  }
+  .budget-rows { width: 100%; }
+  .b-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    padding: 4px 0;
+    border-bottom: 1px dashed #ddd;
+    color: #444;
+  }
+  .b-row:last-child { border-bottom: none; }
+  .b-row .b-val { font-weight: 600; color: #222; }
+  .b-row.highlight .b-val { color: #e74c3c; }
+
+  .budget-result {
+    background: #2c3e50;
+    color: #fff;
+    border-radius: 7px;
+    padding: 12px;
+    margin-top: 12px;
+    text-align: center;
+  }
+  .br-label     { font-size: 11px; color: #aaa; }
+  .br-monthly   { font-size: 20px; font-weight: 700; color: #f39c12; margin: 3px 0; }
+  .br-daily     { font-size: 12px; color: #bbb; }
+
+  .camp-participate .budget-result { background: #c0392b; }
+  .camp-compete     .budget-result { background: #922b21; }
+  .camp-lead        .budget-result { background: #641e16; }
+
+  /* ─── SUMMARY ─── */
+  .summary {
+    background: #1a252f;
+    color: #fff;
+    padding: 24px 44px 28px;
+  }
+  .summary h2 {
+    text-align: center;
+    font-size: 15px;
+    color: #bdc3c7;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .sum-item {
+    background: rgba(255,255,255,.06);
+    border-radius: 8px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .sum-item.participate { border-top: 3px solid #f1948a; }
+  .sum-item.compete     { border-top: 3px solid #e74c3c; }
+  .sum-item.lead        { border-top: 3px solid #a93226; }
+  .sum-name   { font-size: 12px; color: #95a5a6; margin-bottom: 6px; }
+  .sum-amount { font-size: 20px; font-weight: 700; }
+  .sum-item.participate .sum-amount { color: #f1948a; }
+  .sum-item.compete     .sum-amount { color: #e74c3c; }
+  .sum-item.lead        .sum-amount { color: #e67e73; }
+  .sum-meta   { font-size: 11px; color: #7f8c8d; margin-top: 4px; }
+
+  .total-box {
+    background: rgba(243,156,18,.12);
+    border: 1px solid rgba(243,156,18,.35);
+    border-radius: 10px;
+    text-align: center;
+    padding: 16px;
+  }
+  .total-label  { font-size: 12px; color: #aaa; letter-spacing: 1px; text-transform: uppercase; }
+  .total-amount { font-size: 36px; font-weight: 700; color: #f39c12; margin: 6px 0; }
+  .total-day    { font-size: 14px; color: #bdc3c7; }
+
+  /* ─── NOTE STRIP ─── */
+  .note-strip {
+    background: #2c3e50;
+    border-top: 1px solid #34495e;
+    padding: 10px 44px;
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+  }
+  .note { font-size: 11.5px; color: #7f8c8d; }
+  .note strong { color: #bdc3c7; }
+</style>
+</head>
+<body>
+
+<div class="slide">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>Ví dụ: Đặt ngân sách theo LCP Framework</h1>
+      <p>Ước tính ngân sách dựa trên % Impression Share (IS) mục tiêu cho từng tầng chiến dịch</p>
+    </div>
+    <div class="header-badge">Sản phẩm: Tủ Lạnh Samsung</div>
+  </div>
+
+  <!-- FORMULA BAR -->
+  <div class="formula-bar">
+    <div class="formula-step">
+      <div class="label">Tổng Volume</div>
+      <div class="value">Vol</div>
+    </div>
+    <div class="formula-arrow">×</div>
+    <div class="formula-step">
+      <div class="label">IS Target (%)</div>
+      <div class="value">IS%</div>
+    </div>
+    <div class="formula-arrow">=</div>
+    <div class="formula-step">
+      <div class="label">Impression</div>
+      <div class="value">Imp</div>
+    </div>
+    <div class="formula-arrow">×</div>
+    <div class="formula-step">
+      <div class="label">CTR</div>
+      <div class="value">CTR%</div>
+    </div>
+    <div class="formula-arrow">=</div>
+    <div class="formula-step">
+      <div class="label">Clicks</div>
+      <div class="value">Clicks</div>
+    </div>
+    <div class="formula-arrow">×</div>
+    <div class="formula-step">
+      <div class="label">Avg. CPC</div>
+      <div class="value">CPC</div>
+    </div>
+    <div class="formula-arrow">=</div>
+    <div class="formula-step result">
+      <div class="label">Ngân sách/tháng</div>
+      <div class="value">BUDGET</div>
+    </div>
+  </div>
+
+  <!-- TIER STRIP -->
+  <div class="tier-strip">
+    <div class="tier-strip-item participate">🌅 Tầng 1 – Participate (Awareness)</div>
+    <div class="tier-strip-item compete">🎯 Tầng 2 – Compete (Consideration)</div>
+    <div class="tier-strip-item lead">⚡ Tầng 3 – Lead (Action · Must Win)</div>
+  </div>
+
+  <!-- CAMPAIGNS -->
+  <div class="campaigns">
+
+    <!-- ── PARTICIPATE ── -->
+    <div class="camp camp-participate">
+      <div class="camp-header">
+        <div class="camp-name">Camp: Awareness</div>
+        <div class="camp-sub">Interest Searches · Nhận diện thương hiệu</div>
+        <div class="is-badge">IS mục tiêu: 40 – 60%</div>
+      </div>
+
+      <div class="kw-section">
+        <div class="section-label">10 Từ khóa quan tâm</div>
+        <ul class="kw-list">
+          <li class="kw-row"><span class="kw-name">cách chọn tủ lạnh</span><span class="kw-vol">6,600</span></li>
+          <li class="kw-row"><span class="kw-name">tủ lạnh loại nào tốt</span><span class="kw-vol">5,400</span></li>
+          <li class="kw-row"><span class="kw-name">tủ lạnh tiết kiệm điện</span><span class="kw-vol">4,400</span></li>
+          <li class="kw-row"><span class="kw-name">mẹo bảo quản thức ăn</span><span class="kw-vol">3,600</span></li>
+          <li class="kw-row"><span class="kw-name">cách sắp xếp tủ lạnh</span><span class="kw-vol">2,900</span></li>
+          <li class="kw-row"><span class="kw-name">tủ lạnh không đông đá</span><span class="kw-vol">1,900</span></li>
+          <li class="kw-row"><span class="kw-name">review tủ lạnh</span><span class="kw-vol">1,600</span></li>
+          <li class="kw-row"><span class="kw-name">tủ lạnh bao nhiêu lít là đủ</span><span class="kw-vol">1,300</span></li>
+          <li class="kw-row"><span class="kw-name">nhiệt độ tủ lạnh bao nhiêu</span><span class="kw-vol">1,000</span></li>
+          <li class="kw-row"><span class="kw-name">bảo dưỡng tủ lạnh</span><span class="kw-vol">720</span></li>
+        </ul>
+        <div class="kw-total"><span>TOTAL VOLUME</span><span>29,420</span></div>
+      </div>
+
+      <div class="budget-section">
+        <div class="section-label">Tính ngân sách</div>
+        <div class="budget-rows">
+          <div class="b-row"><span>IS Target</span><span class="b-val">50%</span></div>
+          <div class="b-row"><span>Impression (29,420 × 50%)</span><span class="b-val">14,710</span></div>
+          <div class="b-row"><span>CTR</span><span class="b-val">5%</span></div>
+          <div class="b-row"><span>Click (14,710 × 5%)</span><span class="b-val">736</span></div>
+          <div class="b-row highlight"><span>Avg. CPC</span><span class="b-val">2,000đ</span></div>
+        </div>
+        <div class="budget-result">
+          <div class="br-label">Ngân sách / tháng</div>
+          <div class="br-monthly">1,472,000đ</div>
+          <div class="br-daily">≈ 49,000đ / ngày (set daily budget)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── COMPETE ── -->
+    <div class="camp camp-compete">
+      <div class="camp-header">
+        <div class="camp-name">Camp: Consideration</div>
+        <div class="camp-sub">Category Searches · Cạnh tranh danh mục</div>
+        <div class="is-badge">IS mục tiêu: 60 – 80%</div>
+      </div>
+
+      <div class="kw-section">
+        <div class="section-label">10 Từ khóa danh mục</div>
+        <ul class="kw-list">
+          <li class="kw-row"><span class="kw-name">tủ lạnh 2 cửa</span><span class="kw-vol">22,200</span></li>
+          <li class="kw-row"><span class="kw-name">tủ lạnh inverter</span><span class="kw-vol">14,800</span></li>
+          <li class="kw-row"><span class="kw-name">tủ lạnh side by side</span><span class="kw-vol">9,900</span></li>
+          <li class="kw-row"><span class="kw-name">tủ lạnh mini</span><span class="kw-vol">8,100</span></li>
+          <li class="kw-row"><span class="kw-name">tủ lạnh 4 cánh</span><span class="kw-vol">5,400</span></li>
+          <li class="kw-row"><span class="kw-name">mua tủ lạnh</span><span class="kw-vol">4,400</span></li>
+          <li class="kw-row"><span class="kw-name">tủ lạnh tốt nhất</span><span class="kw-vol">3,600</span></li>
+          <li class="kw-row"><span class="kw-name">so sánh tủ lạnh</span><span class="kw-vol">2,900</span></li>
+          <li class="kw-row"><span class="kw-name">tủ lạnh 300 lít</span><span class="kw-vol">2,400</span></li>
+          <li class="kw-row"><span class="kw-name">tủ lạnh gia đình</span><span class="kw-vol">1,900</span></li>
+        </ul>
+        <div class="kw-total"><span>TOTAL VOLUME</span><span>75,600</span></div>
+      </div>
+
+      <div class="budget-section">
+        <div class="section-label">Tính ngân sách</div>
+        <div class="budget-rows">
+          <div class="b-row"><span>IS Target</span><span class="b-val">70%</span></div>
+          <div class="b-row"><span>Impression (75,600 × 70%)</span><span class="b-val">52,920</span></div>
+          <div class="b-row"><span>CTR</span><span class="b-val">8%</span></div>
+          <div class="b-row"><span>Click (52,920 × 8%)</span><span class="b-val">4,234</span></div>
+          <div class="b-row highlight"><span>Avg. CPC</span><span class="b-val">3,500đ</span></div>
+        </div>
+        <div class="budget-result">
+          <div class="br-label">Ngân sách / tháng</div>
+          <div class="br-monthly">14,819,000đ</div>
+          <div class="br-daily">≈ 494,000đ / ngày (set daily budget)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── LEAD ── -->
+    <div class="camp camp-lead">
+      <div class="camp-header">
+        <div class="camp-name">Camp: Action (Branded)</div>
+        <div class="camp-sub">Branded Searches · Must Win Battle</div>
+        <div class="is-badge">IS mục tiêu: 80 – 100%</div>
+      </div>
+
+      <div class="kw-section">
+        <div class="section-label">10 Từ khóa thương hiệu</div>
+        <ul class="kw-list">
+          <li class="kw-row"><span class="kw-name">tủ lạnh samsung</span><span class="kw-vol">18,100</span></li>
+          <li class="kw-row"><span class="kw-name">tủ lạnh samsung 2 cửa</span><span class="kw-vol">5,400</span></li>
+          <li class="kw-row"><span class="kw-name">tủ lạnh samsung side by side</span><span class="kw-vol">3,600</span></li>
+          <li class="kw-row"><span class="kw-name">tủ lạnh samsung inverter</span><span class="kw-vol">2,900</span></li>
+          <li class="kw-row"><span class="kw-name">tủ lạnh samsung 4 cánh</span><span class="kw-vol">1,900</span></li>
+          <li class="kw-row"><span class="kw-name">giá tủ lạnh samsung</span><span class="kw-vol">2,400</span></li>
+          <li class="kw-row"><span class="kw-name">mua tủ lạnh samsung</span><span class="kw-vol">1,200</span></li>
+          <li class="kw-row"><span class="kw-name">tủ lạnh samsung 300l</span><span class="kw-vol">880</span></li>
+          <li class="kw-row"><span class="kw-name">tủ lạnh samsung family hub</span><span class="kw-vol">590</span></li>
+          <li class="kw-row"><span class="kw-name">tủ lạnh samsung 500l</span><span class="kw-vol">480</span></li>
+        </ul>
+        <div class="kw-total"><span>TOTAL VOLUME</span><span>37,450</span></div>
+      </div>
+
+      <div class="budget-section">
+        <div class="section-label">Tính ngân sách</div>
+        <div class="budget-rows">
+          <div class="b-row"><span>IS Target</span><span class="b-val">90%</span></div>
+          <div class="b-row"><span>Impression (37,450 × 90%)</span><span class="b-val">33,705</span></div>
+          <div class="b-row"><span>CTR</span><span class="b-val">12%</span></div>
+          <div class="b-row"><span>Click (33,705 × 12%)</span><span class="b-val">4,045</span></div>
+          <div class="b-row highlight"><span>Avg. CPC</span><span class="b-val">5,000đ</span></div>
+        </div>
+        <div class="budget-result">
+          <div class="br-label">Ngân sách / tháng</div>
+          <div class="br-monthly">20,225,000đ</div>
+          <div class="br-daily">≈ 674,000đ / ngày (set daily budget)</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /campaigns -->
+
+  <!-- SUMMARY -->
+  <div class="summary">
+    <h2>Tổng hợp ngân sách 3 tầng LCP</h2>
+    <div class="summary-grid">
+      <div class="sum-item participate">
+        <div class="sum-name">Participate · Awareness</div>
+        <div class="sum-amount">1,472,000đ</div>
+        <div class="sum-meta">IS 50% · CTR 5% · CPC 2,000đ</div>
+      </div>
+      <div class="sum-item compete">
+        <div class="sum-name">Compete · Consideration</div>
+        <div class="sum-amount">14,819,000đ</div>
+        <div class="sum-meta">IS 70% · CTR 8% · CPC 3,500đ</div>
+      </div>
+      <div class="sum-item lead">
+        <div class="sum-name">Lead · Action (Must Win) ⚡</div>
+        <div class="sum-amount">20,225,000đ</div>
+        <div class="sum-meta">IS 90% · CTR 12% · CPC 5,000đ</div>
+      </div>
+    </div>
+    <div class="total-box">
+      <div class="total-label">Tổng ngân sách / tháng (3 campaigns)</div>
+      <div class="total-amount">36,516,000đ</div>
+      <div class="total-day">≈ 1,217,000đ / ngày · đặt daily budget cho từng campaign riêng biệt</div>
+    </div>
+  </div>
+
+  <!-- NOTE STRIP -->
+  <div class="note-strip">
+    <div class="note"><strong>Lưu ý:</strong> Volume lấy từ Google Keyword Planner (tháng)</div>
+    <div class="note"><strong>IS %</strong> = % lần hiển thị so với tổng thị trường tìm kiếm</div>
+    <div class="note"><strong>CTR branded</strong> cao hơn vì người dùng có intent rõ ràng hơn</div>
+    <div class="note"><strong>CPC</strong> tăng dần từ Awareness → Action (cạnh tranh cao hơn)</div>
+  </div>
+
+</div><!-- /slide -->
+</body>
+</html>

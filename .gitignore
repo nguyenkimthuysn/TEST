@@ -1,2 +1,14 @@
-*.pdf
-.claude/
+.env
+*.env
+*.key
+*.token
+.mcp-auth/
+.claude/.credentials/
+.claude/auth/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+~$*
+.claude/settings.local.json
